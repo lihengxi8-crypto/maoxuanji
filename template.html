@@ -1,0 +1,4235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="favicon-192.png">
+  <title>毛泽东选集</title>
+  <style>
+    /* CSS Variables - 象牙白配色（护眼） */
+    :root {
+      --bg-primary: #FFFEF8;
+      --bg-secondary: #FDFCF7;
+      --bg-sidebar: #FAF9F4;
+      --text-primary: #3D3D3D;
+      --text-secondary: #666666;
+      --text-muted: #999999;
+      --accent-red: #B83A3A;
+      --accent-gold: #C49A3A;
+      --border-color: #ECEAE4;
+      --shadow: rgba(60, 60, 60, 0.08);
+
+      /* 高亮色 */
+      --highlight-yellow: #FFF3B8;
+      --highlight-green: #D4EDDA;
+      --highlight-blue: #D6EAF8;
+      --highlight-red: #FADBD8;
+
+      /* 护眼模式滤镜 */
+      --eye-care-filter: none;
+
+      --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+      --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+
+      --sidebar-width: 320px;
+      --header-height: 60px;
+      --content-max-width: 800px;
+      --font-size-base: 16px;
+    }
+
+    /* Dark Mode - 暖调深色 */
+    [data-theme="dark"] {
+      --bg-primary: #1E1D1A;
+      --bg-secondary: #262521;
+      --bg-sidebar: #222120;
+      --text-primary: #E5E3DE;
+      --text-secondary: #B5B3AE;
+      --text-muted: #7D7B76;
+      --accent-red: #E84A5F;
+      --accent-gold: #D4A94C;
+      --border-color: #3A3835;
+      --shadow: rgba(0, 0, 0, 0.3);
+
+      /* 暗色高亮 */
+      --highlight-yellow: #5C4D00;
+      --highlight-green: #1E4D2B;
+      --highlight-blue: #1B4F72;
+      --highlight-red: #5C1A1A;
+    }
+
+    /* 护眼模式 */
+    [data-eye-care="true"] {
+      --eye-care-filter: sepia(15%) brightness(95%);
+    }
+
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--font-size-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.9;
+      min-height: 100vh;
+      filter: var(--eye-care-filter);
+      transition: filter 0.3s ease;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      z-index: 100;
+      gap: 24px;
+    }
+
+    .logo {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Search */
+    .search-container {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 16px 8px 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-red);
+      color: white;
+    }
+
+    /* Menu Toggle (Mobile) */
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Main Layout */
+    .main-container {
+      display: flex;
+      margin-top: var(--header-height);
+      min-height: calc(100vh - var(--header-height));
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 50;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      background: var(--bg-sidebar);
+      z-index: 10;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-primary);
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Article List */
+    .article-list {
+      padding: 12px;
+    }
+
+    .volume-group {
+      margin-bottom: 16px;
+    }
+
+    .volume-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .volume-header:hover {
+      background: var(--bg-primary);
+    }
+
+    .volume-title {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-primary);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .volume-chevron {
+      color: var(--text-muted);
+      transition: transform 0.2s;
+    }
+
+    .volume-group.expanded .volume-chevron {
+      transform: rotate(180deg);
+    }
+
+    .volume-articles {
+      display: none;
+      padding-left: 8px;
+    }
+
+    .volume-group.expanded .volume-articles {
+      display: block;
+    }
+
+    .article-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      gap: 8px;
+    }
+
+    .article-item:hover {
+      background: var(--bg-primary);
+    }
+
+    .article-item.active {
+      background: var(--bg-primary);
+      border-left: 3px solid var(--accent-red);
+      margin-left: -3px;
+    }
+
+    .article-item.read {
+      opacity: 0.7;
+    }
+
+    .article-star {
+      color: var(--text-muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 2px;
+      transition: color 0.2s;
+    }
+
+    .article-star:hover,
+    .article-star.bookmarked {
+      color: var(--accent-gold);
+    }
+
+    .article-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .article-title-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .article-title-text.core {
+      color: var(--accent-red);
+      font-weight: 500;
+    }
+
+    .article-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .article-container {
+      width: 100%;
+      max-width: var(--content-max-width);
+    }
+
+    /* Article Header */
+    .article-header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .article-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .article-title.core::before {
+      content: "★ ";
+      color: var(--accent-red);
+    }
+
+    .article-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-icon {
+      color: var(--text-muted);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-right: 6px;
+    }
+
+    /* Article Content */
+    .article-content {
+      font-size: 1.1rem;
+      text-align: justify;
+    }
+
+    .article-content p {
+      margin-bottom: 1.5em;
+      text-indent: 2em;
+    }
+
+    .article-content h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 2em 0 1em;
+      color: var(--text-primary);
+      text-indent: 0;
+    }
+
+    .article-content h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 1.5em 0 0.8em;
+      color: var(--text-primary);
+      text-indent: 0;
+    }
+
+    /* Notes Section */
+    .notes-section {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .notes-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      font-family: var(--font-sans);
+    }
+
+    .note-item {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-left: 1em;
+      text-indent: -1em;
+      line-height: 1.7;
+    }
+
+    /* Search Results Highlight */
+    .highlight {
+      background: rgba(196, 30, 58, 0.15);
+      color: var(--accent-red);
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+
+    /* Progress Bar */
+    .reading-progress {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border-color);
+      z-index: 99;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      background: var(--accent-red);
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* Theme View (Timeline) */
+    .timeline-view {
+      padding: 16px;
+    }
+
+    .year-group {
+      margin-bottom: 20px;
+    }
+
+    .year-header {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-red);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 8px;
+    }
+
+    /* Theme View (Topics) */
+    .topics-view {
+      padding: 16px;
+    }
+
+    .topic-card {
+      background: var(--bg-primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .topic-card:hover {
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .topic-name {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .topic-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Bookmarks View */
+    .bookmarks-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .bookmarks-empty-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      position: fixed;
+      top: var(--header-height);
+      right: 0;
+      width: 320px;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border-color);
+      bottom: 0;
+      z-index: 80;
+      padding: 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .settings-panel.open {
+      transform: translateX(0);
+    }
+
+    .settings-title {
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .settings-group {
+      margin-bottom: 24px;
+    }
+
+    .settings-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--border-color);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .switch.active {
+      background: var(--accent-red);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .switch.active::after {
+      transform: translateX(20px);
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    /* AI Config Styles */
+    .ai-config-section {
+      background: var(--bg-primary);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .ai-config-row {
+      margin-bottom: 12px;
+    }
+
+    .ai-config-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .ai-config-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .ai-config-select,
+    .ai-config-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ai-config-select:focus,
+    .ai-config-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .ai-config-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ai-config-buttons .btn {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+
+    .ai-config-status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      display: none;
+    }
+
+    .ai-config-status.success {
+      display: block;
+      background: var(--highlight-green);
+      color: #155724;
+    }
+
+    .ai-config-status.error {
+      display: block;
+      background: var(--highlight-red);
+      color: #721c24;
+    }
+
+    .ai-config-status.loading {
+      display: block;
+      background: var(--highlight-blue);
+      color: #0c5460;
+    }
+
+    [data-theme="dark"] .ai-config-status.success {
+      color: #a3d9a5;
+    }
+
+    [data-theme="dark"] .ai-config-status.error {
+      color: #f5c6cb;
+    }
+
+    [data-theme="dark"] .ai-config-status.loading {
+      color: #b8daff;
+    }
+
+    .ai-mode-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: var(--bg-primary);
+      color: var(--text-muted);
+    }
+
+    .ai-mode-indicator.ai-mode {
+      background: var(--highlight-green);
+      color: #155724;
+    }
+
+    [data-theme="dark"] .ai-mode-indicator.ai-mode {
+      color: #a3d9a5;
+    }
+
+    .wisdom-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+    }
+
+    .wisdom-loading-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--accent-red);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .wisdom-ai-badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--highlight-blue);
+      color: #0c5460;
+      margin-left: 8px;
+    }
+
+    [data-theme="dark"] .wisdom-ai-badge {
+      color: #b8daff;
+    }
+
+    /* Stats */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-primary);
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Welcome Screen */
+    .welcome-screen {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .welcome-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .welcome-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .welcome-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .welcome-stat {
+      text-align: center;
+    }
+
+    .welcome-stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .welcome-stat-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .content {
+        margin-left: 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root {
+        --header-height: 56px;
+      }
+
+      .header {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .logo-text {
+        display: none;
+      }
+
+      .search-container {
+        max-width: none;
+      }
+
+      .content {
+        padding: 24px 16px;
+      }
+
+      .article-title {
+        font-size: 1.5rem;
+      }
+
+      .article-content {
+        font-size: 1rem;
+      }
+
+      .settings-panel {
+        width: 100%;
+      }
+    }
+
+    /* Loading State */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--accent-red);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Highlight Toolbar */
+    .highlight-toolbar {
+      position: absolute;
+      display: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 8px;
+      box-shadow: 0 4px 12px var(--shadow);
+      z-index: 200;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .highlight-toolbar.visible {
+      display: flex;
+    }
+
+    .highlight-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .highlight-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .highlight-btn.yellow { background: var(--highlight-yellow); }
+    .highlight-btn.green { background: var(--highlight-green); }
+    .highlight-btn.blue { background: var(--highlight-blue); }
+    .highlight-btn.red { background: var(--highlight-red); }
+
+    .highlight-btn.note-btn {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .toolbar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border-color);
+      margin: 0 4px;
+    }
+
+    /* Text Highlights */
+    .text-highlight {
+      border-radius: 2px;
+      padding: 1px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .text-highlight.yellow { background: var(--highlight-yellow); }
+    .text-highlight.green { background: var(--highlight-green); }
+    .text-highlight.blue { background: var(--highlight-blue); }
+    .text-highlight.red { background: var(--highlight-red); }
+
+    .text-highlight.has-note::after {
+      content: "📝";
+      font-size: 0.7em;
+      vertical-align: super;
+      margin-left: 2px;
+      cursor: pointer;
+    }
+
+    /* Note Popup */
+    .note-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      width: 90%;
+      max-width: 400px;
+      z-index: 300;
+      box-shadow: 0 8px 24px var(--shadow);
+      display: none;
+    }
+
+    .note-popup.visible {
+      display: block;
+    }
+
+    .note-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .note-popup-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .note-popup-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 1.2rem;
+    }
+
+    .note-popup-quote {
+      background: var(--bg-primary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--accent-red);
+    }
+
+    .note-popup-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    .note-popup-actions .btn-delete {
+      margin-right: auto;
+      color: var(--accent-red);
+      background: transparent;
+      border: 1px solid var(--accent-red);
+    }
+
+    /* Highlight Context Menu */
+    .highlight-context-menu {
+      position: absolute;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 4px;
+      box-shadow: 0 4px 12px var(--shadow);
+      z-index: 200;
+      display: none;
+    }
+
+    .highlight-context-menu.visible {
+      display: block;
+    }
+
+    .context-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 6px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .context-menu-item:hover {
+      background: var(--bg-primary);
+    }
+
+    .context-menu-item.delete {
+      color: var(--accent-red);
+    }
+
+    /* Notes Panel in Settings */
+    .notes-list-panel {
+      display: none;
+    }
+
+    .notes-list-panel.visible {
+      display: block;
+    }
+
+    .notes-back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .notes-back-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .notes-article-group {
+      margin-bottom: 20px;
+    }
+
+    .notes-article-title {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .notes-item {
+      background: var(--bg-primary);
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .notes-item:hover {
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .notes-item-quote {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+
+    .notes-item-content {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* Article Navigation */
+    .article-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      gap: 16px;
+    }
+
+    .article-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      max-width: 45%;
+    }
+
+    .article-nav-btn:hover {
+      background: var(--bg-primary);
+      border-color: var(--accent-red);
+    }
+
+    .article-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .article-nav-btn:disabled:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-color);
+    }
+
+    .nav-btn-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-btn-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .article-nav-btn.prev {
+      flex-direction: row;
+    }
+
+    .article-nav-btn.next {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .article-nav-btn.next .nav-btn-info {
+      text-align: right;
+    }
+
+    /* Font Size Slider */
+    .font-size-slider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .font-size-slider input[type="range"] {
+      flex: 1;
+      height: 4px;
+      -webkit-appearance: none;
+      background: var(--border-color);
+      border-radius: 2px;
+      outline: none;
+    }
+
+    .font-size-slider input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--accent-red);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .font-size-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    /* AI Guide & Wisdom QA */
+    .ai-guide-header {
+      background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .ai-guide-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ai-guide-content {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Wisdom QA Panel */
+    .wisdom-qa-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(184, 58, 58, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wisdom-qa-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(184, 58, 58, 0.4);
+    }
+
+    .wisdom-qa-panel {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      width: 380px;
+      max-width: calc(100vw - 48px);
+      max-height: 70vh;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px var(--shadow);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .wisdom-qa-panel.visible {
+      display: flex;
+    }
+
+    .wisdom-qa-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wisdom-qa-title {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wisdom-qa-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .wisdom-qa-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .wisdom-qa-input-area {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .wisdom-qa-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .wisdom-qa-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .wisdom-qa-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .wisdom-suggestion {
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: background 0.2s;
+    }
+
+    .wisdom-suggestion:hover {
+      background: var(--border-color);
+    }
+
+    .wisdom-answer {
+      margin-bottom: 20px;
+    }
+
+    .wisdom-question-display {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .wisdom-insight {
+      background: var(--bg-primary);
+      border-left: 3px solid var(--accent-gold);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .wisdom-insight-label {
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .wisdom-insight-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .wisdom-recommendations {
+      margin-top: 16px;
+    }
+
+    .wisdom-rec-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .wisdom-rec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    .wisdom-rec-item:hover {
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .wisdom-rec-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--highlight-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.8rem;
+    }
+
+    .wisdom-rec-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .wisdom-rec-article-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .wisdom-rec-quote {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .wisdom-history {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .wisdom-history-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wisdom-history-clear {
+      font-size: 0.75rem;
+      color: var(--accent-red);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .wisdom-history-item {
+      padding: 8px 12px;
+      background: var(--bg-primary);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .wisdom-history-item:hover {
+      background: var(--border-color);
+    }
+
+    @media (max-width: 768px) {
+      .wisdom-qa-panel {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 80vh;
+        border-radius: 16px 16px 0 0;
+      }
+
+      .wisdom-qa-btn {
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+
+    /* Focus Mode */
+    body.focus-mode .sidebar,
+    body.focus-mode .header {
+      display: none !important;
+    }
+
+    body.focus-mode .content {
+      margin-left: 0;
+      padding-top: 40px;
+    }
+
+    body.focus-mode .reading-progress {
+      top: 0;
+    }
+
+    /* Print Styles */
+    @media print {
+      .header, .sidebar, .settings-panel, .reading-progress {
+        display: none !important;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 0;
+      }
+
+      .article-container {
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="菜单">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="logo">
+      <div class="logo-icon"><img src="site-logo.png" alt="毛泽东选集"></div>
+      <span class="logo-text">毛泽东选集</span>
+    </div>
+
+    <div class="search-container">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章标题或内容...">
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="bookmarksBtn" aria-label="收藏">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="切换主题">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="icon-btn" id="settingsBtn" aria-label="设置">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Reading Progress -->
+  <div class="reading-progress">
+    <div class="reading-progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-view="volume">卷次</button>
+          <button class="nav-tab" data-view="timeline">时间</button>
+          <button class="nav-tab" data-view="topics">主题</button>
+        </div>
+      </div>
+      <div class="article-list" id="articleList">
+        <!-- Dynamic content -->
+      </div>
+    </aside>
+
+    <!-- Content -->
+    <main class="content">
+      <div class="article-container" id="articleContainer">
+        <!-- Welcome screen or article content -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <h1 class="welcome-title">毛泽东选集</h1>
+          <p class="welcome-subtitle">收录毛泽东同志在各个革命历史时期的重要著作<br>从 1925 年到 1949 年，共计四卷</p>
+          <div class="welcome-stats">
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="totalArticles">0</div>
+              <div class="welcome-stat-label">篇文章</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="totalWords">0</div>
+              <div class="welcome-stat-label">万字</div>
+            </div>
+            <div class="welcome-stat">
+              <div class="welcome-stat-value" id="coreArticles">0</div>
+              <div class="welcome-stat-label">核心篇目</div>
+            </div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">点击左侧文章开始阅读</p>
+        </div>
+
+        <article class="article-view" id="articleView" style="display: none;">
+          <header class="article-header">
+            <h1 class="article-title" id="articleTitle"></h1>
+            <div class="article-header-meta" id="articleMeta"></div>
+          </header>
+          <div class="article-content" id="articleContent"></div>
+          <div class="notes-section" id="notesSection" style="display: none;">
+            <h3 class="notes-title">注释</h3>
+            <div id="notesList"></div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Highlight Toolbar -->
+  <div class="highlight-toolbar" id="highlightToolbar">
+    <button class="highlight-btn yellow" data-color="yellow" title="黄色高亮"></button>
+    <button class="highlight-btn green" data-color="green" title="绿色高亮"></button>
+    <button class="highlight-btn blue" data-color="blue" title="蓝色高亮"></button>
+    <button class="highlight-btn red" data-color="red" title="红色高亮"></button>
+    <span class="toolbar-divider"></span>
+    <button class="highlight-btn note-btn" id="addNoteBtn" title="添加笔记">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Highlight Context Menu -->
+  <div class="highlight-context-menu" id="highlightContextMenu">
+    <button class="context-menu-item" id="editNoteBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      编辑笔记
+    </button>
+    <button class="context-menu-item delete" id="deleteHighlightBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      </svg>
+      删除高亮
+    </button>
+  </div>
+
+  <!-- Wisdom QA Button -->
+  <button class="wisdom-qa-btn" id="wisdomQaBtn" title="智慧问答">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </svg>
+  </button>
+
+  <!-- Wisdom QA Panel -->
+  <div class="wisdom-qa-panel" id="wisdomQaPanel">
+    <div class="wisdom-qa-header">
+      <div class="wisdom-qa-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        智慧问答
+        <span class="ai-mode-indicator" id="wisdomModeIndicator">离线模式</span>
+      </div>
+      <button class="wisdom-qa-close" id="wisdomQaClose">&times;</button>
+    </div>
+    <div class="wisdom-qa-body" id="wisdomQaBody">
+      <div id="wisdomSuggestions">
+        <div style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">试试问问：</div>
+        <div class="wisdom-suggestion" data-q="如何正确认识自己的处境？">如何正确认识自己的处境？</div>
+        <div class="wisdom-suggestion" data-q="面对困难应该怎么办？">面对困难应该怎么办？</div>
+        <div class="wisdom-suggestion" data-q="如何团结身边的人？">如何团结身边的人？</div>
+        <div class="wisdom-suggestion" data-q="怎样看待批评和自我批评？">怎样看待批评和自我批评？</div>
+        <div class="wisdom-suggestion" data-q="如何在逆境中成长？">如何在逆境中成长？</div>
+      </div>
+      <div id="wisdomAnswer" style="display: none;"></div>
+      <div class="wisdom-history" id="wisdomHistory" style="display: none;">
+        <div class="wisdom-history-title">
+          历史问答
+          <button class="wisdom-history-clear" id="clearHistoryBtn">清空</button>
+        </div>
+        <div id="wisdomHistoryList"></div>
+      </div>
+    </div>
+    <div class="wisdom-qa-input-area">
+      <input type="text" class="wisdom-qa-input" id="wisdomInput" placeholder="输入你的困惑或问题...">
+    </div>
+  </div>
+
+  <!-- Note Popup -->
+  <div class="note-popup" id="notePopup">
+    <div class="note-popup-header">
+      <span class="note-popup-title">添加笔记</span>
+      <button class="note-popup-close" id="notePopupClose">&times;</button>
+    </div>
+    <div class="note-popup-quote" id="noteQuote"></div>
+    <textarea class="note-textarea" id="noteTextarea" placeholder="写下你的想法..."></textarea>
+    <div class="note-popup-actions">
+      <button class="btn btn-secondary btn-delete" id="deleteNoteBtn" style="display: none;">删除</button>
+      <button class="btn btn-secondary" id="cancelNoteBtn">取消</button>
+      <button class="btn btn-primary" id="saveNoteBtn">保存</button>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <aside class="settings-panel" id="settingsPanel">
+    <div id="mainSettings">
+      <h2 class="settings-title">设置</h2>
+
+      <div class="settings-group">
+        <div class="settings-label">阅读统计</div>
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-value" id="readCount">0</div>
+            <div class="stat-label">已读篇数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="bookmarkCount">0</div>
+            <div class="stat-label">收藏篇数</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">字体大小</div>
+        <div class="font-size-slider">
+          <span class="font-size-label">A</span>
+          <input type="range" id="fontSizeSlider" min="14" max="22" value="16" step="1">
+          <span class="font-size-label" style="font-size: 1.2em;">A</span>
+        </div>
+        <div style="text-align: center; margin-top: 8px;">
+          <span id="fontSizeValue" style="font-size: 0.85rem; color: var(--text-muted);">16px</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <span>暗色模式</span>
+          <div class="switch" id="darkModeSwitch"></div>
+        </div>
+        <div class="settings-row">
+          <span>护眼模式</span>
+          <div class="switch" id="eyeCareSwitch"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row" id="myNotesBtn" style="cursor: pointer;">
+          <span>我的笔记 (<span id="notesCount">0</span>条)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">AI 智能问答</div>
+        <div class="ai-config-section">
+          <div class="ai-config-row">
+            <div class="ai-config-label">服务商</div>
+            <select class="ai-config-select" id="aiProviderSelect">
+              <option value="siliconflow">硅基流动 (推荐)</option>
+              <option value="openai">OpenAI</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="moonshot">Moonshot (Kimi)</option>
+              <option value="custom">自定义</option>
+            </select>
+          </div>
+          <div class="ai-config-row">
+            <div class="ai-config-label">API 地址</div>
+            <input type="text" class="ai-config-input" id="aiBaseUrlInput" placeholder="https://api.siliconflow.cn/v1">
+          </div>
+          <div class="ai-config-row">
+            <div class="ai-config-label">API Key</div>
+            <input type="password" class="ai-config-input" id="aiKeyInput" placeholder="输入你的 API Key">
+          </div>
+          <div class="ai-config-row">
+            <div class="ai-config-label">模型 (可选)</div>
+            <select class="ai-config-select" id="aiModelSelect">
+              <option value="">自动选择</option>
+            </select>
+          </div>
+          <div class="ai-config-buttons">
+            <button class="btn btn-primary" id="testAiBtn">测试连接</button>
+            <button class="btn btn-secondary" id="clearAiBtn">清除配置</button>
+          </div>
+          <div class="ai-config-status" id="aiConfigStatus"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-label">数据管理</div>
+        <div style="display: flex; gap: 12px; margin-top: 12px;">
+          <button class="btn btn-secondary" id="exportBtn" style="flex: 1;">导出数据</button>
+          <button class="btn btn-secondary" id="importBtn" style="flex: 1;">导入数据</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </div>
+
+    <!-- Notes List Panel -->
+    <div class="notes-list-panel" id="notesListPanel">
+      <button class="notes-back-btn" id="notesBackBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        返回设置
+      </button>
+      <h2 class="settings-title">我的笔记</h2>
+      <div id="notesPanelContent"></div>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-secondary" id="exportNotesBtn" style="width: 100%;">导出笔记 (Markdown)</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // ============================================
+    // Data - Will be replaced with actual content
+    // ============================================
+    const ARTICLES_DATA = __ARTICLES_DATA_PLACEHOLDER__;
+
+    // ============================================
+    // State
+    // ============================================
+    const state = {
+      articles: ARTICLES_DATA,
+      currentArticle: null,
+      currentView: 'volume',
+      bookmarks: new Set(),
+      readArticles: new Set(),
+      readingProgress: {},
+      searchQuery: '',
+      darkMode: false,
+      eyeCareMode: false,
+      fontSize: 16,
+      highlights: {}, // { articleId: [{ id, start, end, color, text, note }] }
+      focusMode: false,
+      wisdomHistory: [], // [{ question, answer, articles, timestamp }]
+    };
+
+    // ============================================
+    // AI Guide Content - 各卷次与主题导读
+    // ============================================
+    const AI_GUIDES = {
+      volumes: {
+        1: {
+          title: "第一卷导读",
+          period: "1925-1937年",
+          content: "第一卷收录了第一次国内革命战争时期和第二次国内革命战争时期的著作。这一时期，毛泽东深入分析中国社会各阶级，提出\"谁是我们的敌人？谁是我们的朋友？\"这一革命首要问题；通过湖南农民运动考察，认识到农民的伟大革命力量；在井冈山斗争中，探索出\"农村包围城市，武装夺取政权\"的革命道路。核心思想包括：阶级分析方法、群众路线、实事求是、独立自主。",
+          keyArticles: ["中国社会各阶级的分析", "湖南农民运动考察报告", "井冈山的斗争", "中国的红色政权为什么能够存在？"]
+        },
+        2: {
+          title: "第二卷导读",
+          period: "1937-1941年",
+          content: "第二卷收录了抗日战争前期的著作。这一时期，毛泽东系统阐述了抗日战争的战略战术，写下《论持久战》等不朽名篇，驳斥了\"亡国论\"和\"速胜论\"，科学预见了战争发展规律。同时，《实践论》《矛盾论》等哲学著作奠定了毛泽东思想的理论基础。核心思想包括：持久战战略、统一战线、实践与认识的辩证关系、矛盾分析法。",
+          keyArticles: ["实践论", "矛盾论", "论持久战", "中国共产党在民族战争中的地位"]
+        },
+        3: {
+          title: "第三卷导读",
+          period: "1941-1945年",
+          content: "第三卷收录了抗日战争后期的著作。这一时期以延安整风运动为主线，毛泽东系统批评了主观主义、宗派主义、党八股等不良作风，确立了实事求是的思想路线。《在延安文艺座谈会上的讲话》确定了文艺为人民服务的方向。核心思想包括：整风运动、调查研究、文艺为人民服务、\"从群众中来，到群众中去\"的工作方法。",
+          keyArticles: ["改造我们的学习", "整顿党的作风", "反对党八股", "在延安文艺座谈会上的讲话"]
+        },
+        4: {
+          title: "第四卷导读",
+          period: "1945-1949年",
+          content: "第四卷收录了第三次国内革命战争时期的著作。这一时期，毛泽东领导人民解放战争，提出\"一切反动派都是纸老虎\"的著名论断，制定了十大军事原则，指挥三大战役，完成了中国革命的历史使命。《论人民民主专政》总结了中国革命的基本经验。核心思想包括：人民战争、战略决战、人民民主专政、新民主主义革命理论。",
+          keyArticles: ["抗日战争胜利后的时局和我们的方针", "目前形势和我们的任务", "论人民民主专政"]
+        }
+      },
+      topics: {
+        "政治理论": {
+          content: "政治理论是毛泽东思想的核心组成部分。主要包括：新民主主义革命理论、阶级斗争学说、人民民主专政理论、统一战线理论等。这些理论深刻分析了中国社会的性质和特点，指明了中国革命的道路和方向。",
+          wisdom: "认清中国社会的特殊性，找到适合国情的发展道路。"
+        },
+        "军事战略": {
+          content: "军事战略思想是毛泽东思想的重要组成部分。主要包括：人民战争思想、游击战争战略战术、持久战理论、十大军事原则等。强调\"战争是政治的继续\"，重视人的因素和精神力量。",
+          wisdom: "以弱胜强的关键在于：知己知彼、争取主动、集中优势兵力、运动中歼灭敌人。"
+        },
+        "党的建设": {
+          content: "党的建设理论强调：思想建党是根本，组织建设是保障，作风建设是关键。整风运动开创了用整风方式进行自我革命的先例。批评与自我批评是党的三大作风之一。",
+          wisdom: "一个组织的生命力在于不断自我革新，勇于直面问题和批评。"
+        },
+        "农民问题": {
+          content: "农民问题是中国革命的基本问题。毛泽东深入农村调查研究，认识到农民是中国革命的主力军，土地问题是农民问题的核心。\"没有调查就没有发言权\"这一论断正是来源于对农民问题的研究。",
+          wisdom: "深入基层、了解实际，才能找到解决问题的正确方法。"
+        },
+        "经济建设": {
+          content: "经济建设思想强调自力更生、艰苦奋斗，在困难条件下开展大生产运动，发展合作社经济。\"发展经济，保障供给\"是根据地建设的基本方针。",
+          wisdom: "自力更生是发展的根本立足点，外部支援只能是补充。"
+        },
+        "哲学思想": {
+          content: "《实践论》《矛盾论》是毛泽东哲学思想的代表作。强调实践是认识的来源和检验真理的标准；矛盾是普遍存在的，要抓主要矛盾和矛盾的主要方面。",
+          wisdom: "实践出真知，矛盾推动发展。认识问题要抓住主要矛盾。"
+        },
+        "文艺理论": {
+          content: "文艺理论以《在延安文艺座谈会上的讲话》为代表，确立了文艺为人民服务的根本方向，强调文艺工作者要深入生活、深入群众。",
+          wisdom: "一切创作都要从人民的需要出发，与人民同呼吸共命运。"
+        },
+        "国际问题": {
+          content: "国际问题分析运用阶级分析方法，认识帝国主义的本质，提出\"一切反动派都是纸老虎\"的著名论断，坚持独立自主的对外方针。",
+          wisdom: "战略上藐视敌人，战术上重视敌人。保持独立自主的立场。"
+        }
+      }
+    };
+
+    // ============================================
+    // Wisdom Q&A - 智慧问答知识库
+    // ============================================
+    const WISDOM_KNOWLEDGE = {
+      // 关键词 -> 相关文章ID和金句
+      keywords: {
+        "困难": {
+          articles: ["v1-001", "v2-011", "v3-004"],
+          insight: "星星之火，可以燎原。任何困难都是暂时的，关键是看清形势、坚定信心。",
+          quote: "在困难的时候，要看到成绩，要看到光明，要提高我们的勇气。"
+        },
+        "逆境": {
+          articles: ["v1-016", "v2-011", "v3-004"],
+          insight: "逆境是锻炼意志的熔炉。越是艰难困苦，越要保持清醒的头脑和坚定的意志。",
+          quote: "我们的同志在困难的时候，要看到成绩，要看到光明，要提高我们的勇气。"
+        },
+        "团结": {
+          articles: ["v1-001", "v2-014", "v3-020"],
+          insight: "团结一切可以团结的力量，分清敌友是关键。求同存异，共同对敌。",
+          quote: "谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。"
+        },
+        "批评": {
+          articles: ["v3-003", "v3-004", "v3-005"],
+          insight: "批评与自我批评是思想武器，目的是\"惩前毖后，治病救人\"，而非打击报复。",
+          quote: "对于人民内部的缺点和错误，采取批评与自我批评的方法，不能采取压服的办法。"
+        },
+        "自我批评": {
+          articles: ["v3-003", "v3-004", "v3-005"],
+          insight: "勇于自我批评是进步的标志。有错就改，善莫大焉。",
+          quote: "有无认真的自我批评，也是我们和其他政党互相区别的显著的标志之一。"
+        },
+        "学习": {
+          articles: ["v3-001", "v3-002", "v2-022"],
+          insight: "学习要理论联系实际，反对本本主义。\"没有调查就没有发言权\"。",
+          quote: "读书是学习，使用也是学习，而且是更重要的学习。"
+        },
+        "认识": {
+          articles: ["v2-001", "v2-002", "v1-001"],
+          insight: "认识来源于实践，又指导实践。要善于从特殊中找普遍，从现象看本质。",
+          quote: "实践、认识、再实践、再认识，这种形式，循环往复以至无穷。"
+        },
+        "实践": {
+          articles: ["v2-001", "v3-001", "v3-002"],
+          insight: "实践是检验真理的唯一标准。一切真知都来源于直接经验。",
+          quote: "你要知道梨子的滋味，你就得变革梨子，亲口吃一吃。"
+        },
+        "矛盾": {
+          articles: ["v2-002", "v2-011", "v3-013"],
+          insight: "矛盾是普遍存在的，要善于抓主要矛盾和矛盾的主要方面。对立统一是事物发展的根本规律。",
+          quote: "世界上的每一差异中就已经包含着矛盾，差异就是矛盾。"
+        },
+        "调查": {
+          articles: ["v1-002", "v3-001", "v3-002"],
+          insight: "没有调查就没有发言权。深入实际、了解情况是正确决策的前提。",
+          quote: "没有调查就没有发言权，没有正确的调查同样没有发言权。"
+        },
+        "群众": {
+          articles: ["v3-013", "v3-020", "v4-012"],
+          insight: "人民群众是历史的创造者。一切为了群众，一切依靠群众。",
+          quote: "群众是真正的英雄，而我们自己则往往是幼稚可笑的。"
+        },
+        "工作方法": {
+          articles: ["v3-013", "v4-007", "v3-020"],
+          insight: "从群众中来，到群众中去。集中正确意见，再回到群众中去检验。",
+          quote: "在我党的一切实际工作中，凡属正确的领导，必须是从群众中来，到群众中去。"
+        },
+        "决心": {
+          articles: ["v2-011", "v4-001", "v4-007"],
+          insight: "下定决心，不怕牺牲，排除万难，去争取胜利。",
+          quote: "世间一切事物中，人是第一个可宝贵的。"
+        },
+        "信心": {
+          articles: ["v1-016", "v2-011", "v4-007"],
+          insight: "星星之火可以燎原。坚定信心，看到光明前途。",
+          quote: "我们的同志在困难的时候，要看到成绩，要看到光明，要提高我们的勇气。"
+        },
+        "敌人": {
+          articles: ["v1-001", "v4-004", "v2-011"],
+          insight: "战略上藐视敌人，战术上重视敌人。一切反动派都是纸老虎。",
+          quote: "一切反动派都是纸老虎。看起来，反动派的样子是可怕的，但是实际上并没有什么了不起的力量。"
+        },
+        "自信": {
+          articles: ["v4-004", "v2-011", "v1-016"],
+          insight: "自信来自对形势的正确判断和对人民力量的信任。",
+          quote: "人民，只有人民，才是创造世界历史的动力。"
+        },
+        "方向": {
+          articles: ["v3-010", "v4-012", "v2-014"],
+          insight: "方向正确是成功的前提。要时刻保持清醒头脑，不被假象迷惑。",
+          quote: "政策和策略是党的生命，各级领导同志务必充分注意，万万不可粗心大意。"
+        },
+        "处境": {
+          articles: ["v1-001", "v2-002", "v3-001"],
+          insight: "认清处境是正确行动的第一步。要客观分析主观条件和客观环境。",
+          quote: "研究任何过程，如果是存在着两个以上矛盾的复杂过程的话，就要用全力找出它的主要矛盾。"
+        },
+        "成长": {
+          articles: ["v3-001", "v3-003", "v2-001"],
+          insight: "成长在于不断学习、不断实践、不断改正错误。",
+          quote: "情况是在不断地变化，要使自己的思想适应新的情况，就得学习。"
+        },
+        "目标": {
+          articles: ["v4-012", "v2-011", "v3-020"],
+          insight: "明确目标，坚定信念，脚踏实地去实现。",
+          quote: "我们的任务是过河，但是没有桥或没有船就不能过。"
+        },
+        "坚持": {
+          articles: ["v2-011", "v1-016", "v4-001"],
+          insight: "革命不是请客吃饭。坚持到底就是胜利。",
+          quote: "坚持抗战，坚持统一战线，坚持持久战，最后胜利必然是中国的。"
+        },
+        // ========== 情感类关键词 ==========
+        "挫折": {
+          articles: ["v1-016", "v2-011", "v3-004"],
+          insight: "挫折是成长的阶梯。革命的道路从来不是一帆风顺的，关键是从失败中总结经验教训，越挫越勇。",
+          quote: "我们的同志在困难的时候，要看到成绩，要看到光明，要提高我们的勇气。"
+        },
+        "失恋": {
+          articles: ["v3-010", "v3-003", "v2-002"],
+          insight: "感情的挫折是人生的一部分。要学会在逆境中成长，把精力投入到更有意义的事业中去。正确处理个人与集体的关系。",
+          quote: "世界上没有无缘无故的爱，也没有无缘无故的恨。"
+        },
+        "痛苦": {
+          articles: ["v2-011", "v1-016", "v3-004"],
+          insight: "痛苦是暂时的，关键是要看到未来的光明。在困难时期，更要坚定信念，保持革命乐观主义精神。",
+          quote: "革命不是请客吃饭，不是做文章，不是绘画绣花，不能那样雅致，那样从容不迫。"
+        },
+        "孤独": {
+          articles: ["v3-013", "v1-001", "v2-014"],
+          insight: "孤独可能源于与群众脱节。深入群众、了解群众，你会发现志同道合的人。团结一切可以团结的力量。",
+          quote: "群众是真正的英雄，而我们自己则往往是幼稚可笑的。"
+        },
+        "迷茫": {
+          articles: ["v2-001", "v3-001", "v1-002"],
+          insight: "迷茫往往是因为缺乏对实际情况的了解。没有调查就没有发言权，深入实践、调查研究是走出迷茫的最好方法。",
+          quote: "实践、认识、再实践、再认识，这种形式，循环往复以至无穷。"
+        },
+        "焦虑": {
+          articles: ["v2-011", "v4-004", "v3-013"],
+          insight: "焦虑源于对未来的不确定。要战略上藐视困难，战术上重视困难。做好最坏的准备，争取最好的结果。",
+          quote: "在战略上我们要藐视一切敌人，在战术上我们要重视一切敌人。"
+        },
+        "压抑": {
+          articles: ["v3-003", "v3-004", "v3-005"],
+          insight: "压抑的情绪需要正确的出口。批评与自我批评是解决思想问题的好方法，找人倾诉、参与集体活动也很重要。",
+          quote: "惩前毖后，治病救人。"
+        },
+        "委屈": {
+          articles: ["v3-003", "v3-013", "v2-014"],
+          insight: "受委屈时要客观分析，是自己的问题要勇于承认，不是自己的问题要据理力争。但无论如何，都要顾全大局。",
+          quote: "我们都是来自五湖四海，为了一个共同的革命目标，走到一起来了。"
+        },
+        // ========== 人生类关键词 ==========
+        "选择": {
+          articles: ["v1-001", "v2-002", "v4-012"],
+          insight: "选择的关键在于认清形势、分清主次。抓住主要矛盾，其他问题就迎刃而解了。",
+          quote: "研究任何过程，如果是存在着两个以上矛盾的复杂过程的话，就要用全力找出它的主要矛盾。"
+        },
+        "意义": {
+          articles: ["v3-010", "v3-020", "v4-012"],
+          insight: "人生的意义在于为人民服务，在于为集体、为社会做出贡献。个人的价值要在集体中实现。",
+          quote: "为人民服务。"
+        },
+        "价值": {
+          articles: ["v3-010", "v4-012", "v2-014"],
+          insight: "价值体现在对社会的贡献上。一个人的价值不在于索取，而在于奉献。",
+          quote: "世间一切事物中，人是第一个可宝贵的。"
+        },
+        "理想": {
+          articles: ["v4-012", "v2-011", "v1-016"],
+          insight: "理想是奋斗的方向。有了坚定的理想信念，就能克服一切困难。星星之火，可以燎原。",
+          quote: "星星之火，可以燎原。"
+        },
+        "梦想": {
+          articles: ["v1-016", "v4-012", "v2-011"],
+          insight: "梦想要与实践结合。空谈误国，实干兴邦。把远大理想与脚踏实地的行动结合起来。",
+          quote: "一切真知都是从直接经验发源的。"
+        },
+        "人生": {
+          articles: ["v3-010", "v4-012", "v3-020"],
+          insight: "人生的价值在于为人民服务、为社会贡献。要把有限的生命投入到无限的为人民服务之中去。",
+          quote: "为人民利益而死，就比泰山还重。"
+        },
+        "前途": {
+          articles: ["v1-016", "v4-004", "v2-011"],
+          insight: "前途是光明的，道路是曲折的。要有战略眼光，看到事物发展的规律和趋势。",
+          quote: "前途是光明的，道路是曲折的。"
+        },
+        // ========== 工作类关键词 ==========
+        "压力": {
+          articles: ["v2-011", "v4-001", "v3-013"],
+          insight: "压力面前要冷静分析，抓住主要矛盾各个击破。压力也是动力，关键是正确对待。",
+          quote: "我们的任务是过河，但是没有桥或没有船就不能过。不解决桥或船的问题，过河就是一句空话。"
+        },
+        "竞争": {
+          articles: ["v4-004", "v2-011", "v1-001"],
+          insight: "竞争中要知己知彼，发挥自己的优势。战略上藐视对手，战术上重视对手。",
+          quote: "一切反动派都是纸老虎。"
+        },
+        "合作": {
+          articles: ["v2-014", "v3-020", "v1-001"],
+          insight: "合作的基础是共同的目标。求同存异，团结一切可以团结的力量。",
+          quote: "谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。"
+        },
+        "领导": {
+          articles: ["v3-013", "v4-007", "v3-020"],
+          insight: "领导的本质是服务群众、集中群众智慧。从群众中来，到群众中去。",
+          quote: "凡属正确的领导，必须是从群众中来，到群众中去。"
+        },
+        "管理": {
+          articles: ["v3-013", "v4-007", "v3-003"],
+          insight: "管理要讲究方法，既要有原则性又要有灵活性。批评与自我批评是有效的管理工具。",
+          quote: "政策和策略是党的生命，各级领导同志务必充分注意，万万不可粗心大意。"
+        },
+        "职场": {
+          articles: ["v3-003", "v3-013", "v2-022"],
+          insight: "职场中要谦虚谨慎，戒骄戒躁。既要有专业能力，又要善于与人合作。",
+          quote: "虚心使人进步，骄傲使人落后。"
+        },
+        "同事": {
+          articles: ["v3-020", "v3-003", "v2-014"],
+          insight: "与同事相处要团结协作，取长补短。遇到矛盾要开诚布公地交流，而不是背后议论。",
+          quote: "我们都是来自五湖四海，为了一个共同的革命目标，走到一起来了。"
+        },
+        "上司": {
+          articles: ["v3-003", "v3-013", "v4-007"],
+          insight: "对待上级既要尊重，也要敢于提出不同意见。好的领导欢迎批评和建议。",
+          quote: "对于人民内部的缺点和错误，采取批评与自我批评的方法。"
+        },
+        // ========== 成长类关键词 ==========
+        "失败": {
+          articles: ["v1-016", "v2-011", "v3-001"],
+          insight: "失败是成功之母。从失败中总结经验教训，是进步的关键。要有屡败屡战的精神。",
+          quote: "我们的同志在困难的时候，要看到成绩，要看到光明，要提高我们的勇气。"
+        },
+        "成功": {
+          articles: ["v2-011", "v4-001", "v3-020"],
+          insight: "成功不是终点，而是新的起点。胜利后要戒骄戒躁，继续前进。",
+          quote: "夺取全国胜利，这只是万里长征走完了第一步。"
+        },
+        "努力": {
+          articles: ["v3-001", "v2-011", "v4-001"],
+          insight: "努力要讲究方法，盲目蛮干不如科学规划。理论联系实际，学以致用。",
+          quote: "读书是学习，使用也是学习，而且是更重要的学习。"
+        },
+        "进步": {
+          articles: ["v3-001", "v3-003", "v2-001"],
+          insight: "进步在于不断学习、不断实践、不断反思。虚心使人进步，骄傲使人落后。",
+          quote: "情况是在不断地变化，要使自己的思想适应新的情况，就得学习。"
+        },
+        "改变": {
+          articles: ["v2-001", "v3-001", "v3-003"],
+          insight: "改变始于认识，成于实践。要善于总结经验，在实践中不断调整方向。",
+          quote: "你要知道梨子的滋味，你就得变革梨子，亲口吃一吃。"
+        },
+        "能力": {
+          articles: ["v3-001", "v3-002", "v2-022"],
+          insight: "能力在实践中培养，在困难中锻炼。读书是学习，使用也是学习，而且是更重要的学习。",
+          quote: "读书是学习，使用也是学习，而且是更重要的学习。"
+        },
+        // ========== 关系类关键词 ==========
+        "朋友": {
+          articles: ["v1-001", "v2-014", "v3-020"],
+          insight: "朋友的选择很重要。要分清敌友，团结真正的朋友，孤立真正的敌人。",
+          quote: "谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。"
+        },
+        "家庭": {
+          articles: ["v3-010", "v3-020", "v2-014"],
+          insight: "家庭是社会的细胞。要处理好个人与家庭、家庭与社会的关系。",
+          quote: "世间一切事物中，人是第一个可宝贵的。"
+        },
+        "沟通": {
+          articles: ["v3-003", "v3-013", "v1-002"],
+          insight: "沟通的前提是了解对方。没有调查就没有发言权，要先听后说。",
+          quote: "没有调查就没有发言权，没有正确的调查同样没有发言权。"
+        },
+        "冲突": {
+          articles: ["v2-002", "v3-003", "v3-013"],
+          insight: "冲突是矛盾的表现。要善于分析矛盾的性质，区分对抗性矛盾和非对抗性矛盾，采取不同的解决方法。",
+          quote: "对于人民内部的缺点和错误，采取批评与自我批评的方法，不能采取压服的办法。"
+        },
+        "信任": {
+          articles: ["v3-020", "v3-013", "v2-014"],
+          insight: "信任建立在相互了解的基础上。要以诚待人，言行一致，说到做到。",
+          quote: "群众是真正的英雄，而我们自己则往往是幼稚可笑的。"
+        }
+      }
+    };
+
+    // ============================================
+    // API Configuration - AI 服务配置
+    // ============================================
+    const API_PRESETS = {
+      siliconflow: {
+        name: '硅基流动 (推荐)',
+        baseUrl: 'https://api.siliconflow.cn/v1',
+        defaultModel: 'Qwen/Qwen2.5-7B-Instruct',
+        models: ['Qwen/Qwen2.5-7B-Instruct', 'deepseek-ai/DeepSeek-V2.5', 'Qwen/Qwen2.5-72B-Instruct']
+      },
+      openai: {
+        name: 'OpenAI',
+        baseUrl: 'https://api.openai.com/v1',
+        defaultModel: 'gpt-4o-mini',
+        models: ['gpt-4o-mini', 'gpt-4o', 'gpt-3.5-turbo']
+      },
+      deepseek: {
+        name: 'DeepSeek',
+        baseUrl: 'https://api.deepseek.com/v1',
+        defaultModel: 'deepseek-chat',
+        models: ['deepseek-chat', 'deepseek-coder']
+      },
+      moonshot: {
+        name: 'Moonshot (Kimi)',
+        baseUrl: 'https://api.moonshot.cn/v1',
+        defaultModel: 'moonshot-v1-8k',
+        models: ['moonshot-v1-8k', 'moonshot-v1-32k']
+      },
+      custom: {
+        name: '自定义',
+        baseUrl: '',
+        defaultModel: '',
+        models: []
+      }
+    };
+
+    // AI System Prompt
+    const AI_SYSTEM_PROMPT = `你是一位熟读《毛泽东选集》的智者，帮助用户从毛泽东思想中汲取智慧。
+
+用户背景：正在阅读毛选的普通读者，可能面临人生困惑。
+
+回答要求：
+1. 结合毛泽东思想给出启发性回答
+2. 引用 1-2 句相关金句（标注出处）
+3. 推荐 2-3 篇相关文章的标题
+4. 语气亲切、鼓励性强
+5. 回答控制在 200 字以内
+
+请用 JSON 格式回答，结构如下：
+{
+  "insight": "你的智慧启示（100字以内）",
+  "quote": "相关金句",
+  "quoteSource": "金句出处（文章名）",
+  "recommendedArticles": ["文章标题1", "文章标题2"]
+}`;
+
+    // ============================================
+    // AI API Functions
+    // ============================================
+
+    // 获取保存的 AI 配置
+    function getAIConfig() {
+      try {
+        const saved = localStorage.getItem('mzd-ai-config');
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Failed to load AI config:', e);
+      }
+      return null;
+    }
+
+    // 保存 AI 配置
+    function saveAIConfig(config) {
+      try {
+        localStorage.setItem('mzd-ai-config', JSON.stringify(config));
+      } catch (e) {
+        console.error('Failed to save AI config:', e);
+      }
+    }
+
+    // 清除 AI 配置
+    function clearAIConfig() {
+      localStorage.removeItem('mzd-ai-config');
+    }
+
+    // 检查是否有有效的 AI 配置
+    function hasValidAIConfig() {
+      const config = getAIConfig();
+      return config && config.apiKey && config.baseUrl;
+    }
+
+    // RAG: 检索相关文章片段
+    function retrieveRelevantContext(question, articles, topK = 3) {
+      const lowerQ = question.toLowerCase();
+      const keywords = Object.keys(WISDOM_KNOWLEDGE.keywords);
+
+      // 找到问题相关的关键词
+      const matchedKeywords = keywords.filter(k => lowerQ.includes(k));
+
+      // 收集相关文章ID
+      const relevantIds = new Set();
+      matchedKeywords.forEach(k => {
+        const data = WISDOM_KNOWLEDGE.keywords[k];
+        if (data && data.articles) {
+          data.articles.forEach(id => relevantIds.add(id));
+        }
+      });
+
+      // 如果没有匹配，返回核心文章
+      let relevantArticles;
+      if (relevantIds.size === 0) {
+        relevantArticles = articles.filter(a => a.is_core).slice(0, topK);
+      } else {
+        relevantArticles = articles
+          .filter(a => relevantIds.has(a.id))
+          .slice(0, topK);
+      }
+
+      // 构建上下文
+      const context = relevantArticles.map(a => {
+        const contentPreview = a.content
+          ? a.content.substring(0, 500).replace(/<[^>]*>/g, '')
+          : '';
+        return `【${a.title}】（${a.date || ''}，第${a.volume}卷）\n${contentPreview}...`;
+      }).join('\n\n');
+
+      return {
+        context,
+        articles: relevantArticles
+      };
+    }
+
+    // 调用 OpenAI 兼容 API
+    async function callOpenAICompatible(question, ragContext) {
+      const config = getAIConfig();
+      if (!config || !config.apiKey || !config.baseUrl) {
+        throw new Error('AI 配置不完整');
+      }
+
+      const systemPromptWithContext = AI_SYSTEM_PROMPT + `\n\n相关文章片段：\n${ragContext}`;
+
+      const response = await fetch(`${config.baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${config.apiKey}`
+        },
+        body: JSON.stringify({
+          model: config.model || 'gpt-3.5-turbo',
+          messages: [
+            { role: 'system', content: systemPromptWithContext },
+            { role: 'user', content: question }
+          ],
+          temperature: 0.7,
+          max_tokens: 500
+        })
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error?.message || `API 请求失败: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const content = data.choices?.[0]?.message?.content;
+
+      if (!content) {
+        throw new Error('API 返回内容为空');
+      }
+
+      // 尝试解析 JSON 回答
+      try {
+        // 提取 JSON 部分
+        const jsonMatch = content.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          return JSON.parse(jsonMatch[0]);
+        }
+      } catch (e) {
+        console.warn('Failed to parse AI response as JSON, using raw content');
+      }
+
+      // 如果不是 JSON，返回原始内容
+      return {
+        insight: content,
+        quote: '',
+        quoteSource: '',
+        recommendedArticles: []
+      };
+    }
+
+    // 测试 API 连接
+    async function testAPIConnection(config) {
+      const response = await fetch(`${config.baseUrl}/models`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${config.apiKey}`
+        }
+      });
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error?.message || `连接失败: ${response.status}`);
+      }
+
+      return await response.json();
+    }
+
+    // ============================================
+    // DOM Elements
+    // ============================================
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+
+    const elements = {
+      menuToggle: $('#menuToggle'),
+      sidebar: $('#sidebar'),
+      overlay: $('#overlay'),
+      searchInput: $('#searchInput'),
+      articleList: $('#articleList'),
+      articleContainer: $('#articleContainer'),
+      welcomeScreen: $('#welcomeScreen'),
+      articleView: $('#articleView'),
+      articleTitle: $('#articleTitle'),
+      articleMeta: $('#articleMeta'),
+      articleContent: $('#articleContent'),
+      notesSection: $('#notesSection'),
+      notesList: $('#notesList'),
+      progressBar: $('#progressBar'),
+      themeToggle: $('#themeToggle'),
+      settingsBtn: $('#settingsBtn'),
+      settingsPanel: $('#settingsPanel'),
+      bookmarksBtn: $('#bookmarksBtn'),
+      darkModeSwitch: $('#darkModeSwitch'),
+      exportBtn: $('#exportBtn'),
+      importBtn: $('#importBtn'),
+      importFile: $('#importFile'),
+      // Highlight related
+      highlightToolbar: $('#highlightToolbar'),
+      highlightContextMenu: $('#highlightContextMenu'),
+      notePopup: $('#notePopup'),
+      noteQuote: $('#noteQuote'),
+      noteTextarea: $('#noteTextarea'),
+      notePopupClose: $('#notePopupClose'),
+      saveNoteBtn: $('#saveNoteBtn'),
+      cancelNoteBtn: $('#cancelNoteBtn'),
+      deleteNoteBtn: $('#deleteNoteBtn'),
+      addNoteBtn: $('#addNoteBtn'),
+      editNoteBtn: $('#editNoteBtn'),
+      deleteHighlightBtn: $('#deleteHighlightBtn'),
+      // Settings extended
+      eyeCareSwitch: $('#eyeCareSwitch'),
+      fontSizeSlider: $('#fontSizeSlider'),
+      fontSizeValue: $('#fontSizeValue'),
+      myNotesBtn: $('#myNotesBtn'),
+      notesCount: $('#notesCount'),
+    };
+
+    // ============================================
+    // Initialize
+    // ============================================
+    function init() {
+      loadState();
+      updateStats();
+      renderArticleList();
+      setupEventListeners();
+      applyTheme();
+      applyEyeCareMode();
+      applyFontSize();
+      initWisdomQA();
+      initAIConfig();
+
+      // Check for article in URL hash
+      if (window.location.hash) {
+        const articleId = window.location.hash.slice(1);
+        const article = state.articles.find(a => a.id === articleId);
+        if (article) showArticle(article);
+      }
+    }
+
+    // ============================================
+    // State Management
+    // ============================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('mzd-reader-state');
+        if (saved) {
+          const data = JSON.parse(saved);
+          state.bookmarks = new Set(data.bookmarks || []);
+          state.readArticles = new Set(data.readArticles || []);
+          state.readingProgress = data.readingProgress || {};
+          state.darkMode = data.darkMode || false;
+          state.eyeCareMode = data.eyeCareMode || false;
+          state.fontSize = data.fontSize || 16;
+          state.highlights = data.highlights || {};
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('mzd-reader-state', JSON.stringify({
+          bookmarks: Array.from(state.bookmarks),
+          readArticles: Array.from(state.readArticles),
+          readingProgress: state.readingProgress,
+          darkMode: state.darkMode,
+          eyeCareMode: state.eyeCareMode,
+          fontSize: state.fontSize,
+          highlights: state.highlights,
+        }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // ============================================
+    // Rendering
+    // ============================================
+    function renderArticleList() {
+      const view = state.currentView;
+      let html = '';
+
+      if (view === 'volume') {
+        html = renderVolumeView();
+      } else if (view === 'timeline') {
+        html = renderTimelineView();
+      } else if (view === 'topics') {
+        html = renderTopicsView();
+      }
+
+      elements.articleList.innerHTML = html;
+      attachListEventListeners();
+    }
+
+    function renderVolumeView() {
+      const volumes = {};
+      state.articles.forEach(a => {
+        if (!volumes[a.volume]) volumes[a.volume] = [];
+        volumes[a.volume].push(a);
+      });
+
+      return Object.entries(volumes).map(([vol, articles]) => `
+        ${renderAIGuideForVolume(parseInt(vol))}
+        <div class="volume-group expanded">
+          <div class="volume-header">
+            <span class="volume-title">
+              第${['一', '二', '三', '四'][vol - 1] || vol}卷
+              <span class="volume-count">${articles.length}篇</span>
+            </span>
+            <svg class="volume-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="volume-articles">
+            ${articles.map(a => renderArticleItem(a)).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTimelineView() {
+      const years = {};
+      state.articles.forEach(a => {
+        const year = a.date_iso ? a.date_iso.slice(0, 4) : '未知';
+        if (!years[year]) years[year] = [];
+        years[year].push(a);
+      });
+
+      const sortedYears = Object.keys(years).sort();
+      return `<div class="timeline-view">
+        ${sortedYears.map(year => `
+          <div class="year-group">
+            <div class="year-header">${year}年</div>
+            ${years[year].map(a => renderArticleItem(a)).join('')}
+          </div>
+        `).join('')}
+      </div>`;
+    }
+
+    function renderTopicsView() {
+      const topics = {};
+      state.articles.forEach(a => {
+        (a.tags || []).forEach(tag => {
+          if (!topics[tag]) topics[tag] = [];
+          topics[tag].push(a);
+        });
+      });
+
+      return `<div class="topics-view">
+        ${Object.entries(topics).map(([topic, articles]) => `
+          <div class="topic-card" data-topic="${topic}">
+            <div class="topic-name">${topic}</div>
+            <div class="topic-count">${articles.length}篇文章</div>
+          </div>
+        `).join('')}
+      </div>`;
+    }
+
+    function renderArticleItem(article) {
+      const isActive = state.currentArticle && state.currentArticle.id === article.id;
+      const isBookmarked = state.bookmarks.has(article.id);
+      const isRead = state.readArticles.has(article.id);
+
+      return `
+        <div class="article-item ${isActive ? 'active' : ''} ${isRead ? 'read' : ''}" data-id="${article.id}">
+          <span class="article-star ${isBookmarked ? 'bookmarked' : ''}" data-id="${article.id}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          <div class="article-info">
+            <div class="article-title-text ${article.is_core ? 'core' : ''}">${article.title}</div>
+            <div class="article-meta">${article.date || ''} · ${formatWordCount(article.word_count)}字</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showArticle(article) {
+      state.currentArticle = article;
+
+      elements.welcomeScreen.style.display = 'none';
+      elements.articleView.style.display = 'block';
+
+      elements.articleTitle.textContent = article.title;
+      elements.articleTitle.className = `article-title ${article.is_core ? 'core' : ''}`;
+
+      elements.articleMeta.innerHTML = `
+        <span class="meta-item">
+          <svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          ${article.date || '日期未知'}
+        </span>
+        <span class="meta-item">
+          <svg class="meta-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          第${['一', '二', '三', '四'][article.volume - 1]}卷
+        </span>
+        <span class="meta-item">
+          ${formatWordCount(article.word_count)}字
+        </span>
+        ${(article.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}
+      `;
+
+      // Render content with highlights
+      renderHighlights();
+
+      // Notes
+      if (article.notes && article.notes.length > 0) {
+        elements.notesSection.style.display = 'block';
+        elements.notesList.innerHTML = article.notes.map(n => `<div class="note-item">${n}</div>`).join('');
+      } else {
+        elements.notesSection.style.display = 'none';
+      }
+
+      // Add article navigation
+      const navEl = document.querySelector('.article-nav');
+      if (navEl) navEl.remove();
+      elements.articleView.insertAdjacentHTML('beforeend', renderArticleNav());
+
+      // Update URL
+      window.location.hash = article.id;
+
+      // Restore reading progress
+      const savedProgress = state.readingProgress[article.id];
+      if (savedProgress) {
+        setTimeout(() => {
+          window.scrollTo(0, savedProgress);
+        }, 100);
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      // Update list highlighting
+      renderArticleList();
+
+      // Close sidebar on mobile
+      if (window.innerWidth < 1024) {
+        closeSidebar();
+      }
+    }
+
+    // ============================================
+    // Event Listeners
+    // ============================================
+    function setupEventListeners() {
+      // Menu toggle
+      elements.menuToggle.addEventListener('click', toggleSidebar);
+      elements.overlay.addEventListener('click', () => {
+        closeSidebar();
+        hideNotePopup();
+        hideContextMenu();
+        hideHighlightToolbar();
+      });
+
+      // Navigation tabs
+      $$('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          $$('.nav-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.currentView = tab.dataset.view;
+          renderArticleList();
+        });
+      });
+
+      // Search
+      let searchTimeout;
+      elements.searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          state.searchQuery = e.target.value.trim();
+          performSearch();
+        }, 300);
+      });
+
+      // Theme toggle
+      elements.themeToggle.addEventListener('click', toggleTheme);
+      elements.darkModeSwitch.addEventListener('click', toggleTheme);
+
+      // Settings
+      elements.settingsBtn.addEventListener('click', () => {
+        elements.settingsPanel.classList.toggle('open');
+      });
+
+      // Bookmarks
+      elements.bookmarksBtn.addEventListener('click', showBookmarks);
+
+      // Export/Import
+      elements.exportBtn.addEventListener('click', exportData);
+      elements.importBtn.addEventListener('click', () => elements.importFile.click());
+      elements.importFile.addEventListener('change', importData);
+
+      // Reading progress
+      window.addEventListener('scroll', updateReadingProgress);
+
+      // Text selection for highlighting
+      document.addEventListener('mouseup', (e) => {
+        // Delay to allow selection to complete
+        setTimeout(() => {
+          if (!elements.highlightToolbar.contains(e.target) &&
+              !elements.notePopup.contains(e.target)) {
+            handleTextSelection();
+          }
+        }, 10);
+      });
+
+      // Highlight toolbar buttons
+      $$('.highlight-btn[data-color]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          addHighlight(btn.dataset.color);
+        });
+      });
+
+      // Add note button in toolbar
+      if (elements.addNoteBtn) {
+        elements.addNoteBtn.addEventListener('click', () => {
+          hideHighlightToolbar();
+          showNotePopup();
+        });
+      }
+
+      // Edit note button in context menu
+      if (elements.editNoteBtn) {
+        elements.editNoteBtn.addEventListener('click', () => {
+          hideContextMenu();
+          showNotePopup(currentHighlightId);
+        });
+      }
+
+      // Delete highlight button
+      if (elements.deleteHighlightBtn) {
+        elements.deleteHighlightBtn.addEventListener('click', () => {
+          deleteHighlight(currentHighlightId);
+        });
+      }
+
+      // Note popup buttons
+      if (elements.notePopupClose) {
+        elements.notePopupClose.addEventListener('click', hideNotePopup);
+      }
+      if (elements.cancelNoteBtn) {
+        elements.cancelNoteBtn.addEventListener('click', hideNotePopup);
+      }
+      if (elements.saveNoteBtn) {
+        elements.saveNoteBtn.addEventListener('click', saveNote);
+      }
+      if (elements.deleteNoteBtn) {
+        elements.deleteNoteBtn.addEventListener('click', deleteNote);
+      }
+
+      // Eye care mode
+      if (elements.eyeCareSwitch) {
+        elements.eyeCareSwitch.addEventListener('click', toggleEyeCareMode);
+      }
+
+      // Font size slider
+      if (elements.fontSizeSlider) {
+        elements.fontSizeSlider.addEventListener('input', (e) => {
+          setFontSize(e.target.value);
+        });
+      }
+
+      // My notes button
+      if (elements.myNotesBtn) {
+        elements.myNotesBtn.addEventListener('click', showNotesPanel);
+      }
+
+      // Notes back button
+      const notesBackBtn = $('#notesBackBtn');
+      if (notesBackBtn) {
+        notesBackBtn.addEventListener('click', hideNotesPanel);
+      }
+
+      // Export notes
+      const exportNotesBtn = $('#exportNotesBtn');
+      if (exportNotesBtn) {
+        exportNotesBtn.addEventListener('click', exportNotes);
+      }
+
+      // Close context menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!elements.highlightContextMenu.contains(e.target) &&
+            !e.target.closest('.text-highlight')) {
+          hideContextMenu();
+        }
+        if (!elements.settingsPanel.contains(e.target) && e.target !== elements.settingsBtn) {
+          elements.settingsPanel.classList.remove('open');
+        }
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        // Arrow keys for navigation
+        if (state.currentArticle && !e.target.matches('input, textarea')) {
+          if (e.key === 'ArrowLeft') {
+            navigateToPrevArticle();
+          } else if (e.key === 'ArrowRight') {
+            navigateToNextArticle();
+          }
+        }
+
+        // Escape to close popups
+        if (e.key === 'Escape') {
+          hideNotePopup();
+          hideContextMenu();
+          hideHighlightToolbar();
+          elements.settingsPanel.classList.remove('open');
+        }
+
+        // F11 for focus mode
+        if (e.key === 'F11') {
+          e.preventDefault();
+          document.body.classList.toggle('focus-mode');
+          state.focusMode = !state.focusMode;
+        }
+
+        // Ctrl+E for eye care mode
+        if (e.ctrlKey && e.key === 'e') {
+          e.preventDefault();
+          toggleEyeCareMode();
+        }
+      });
+    }
+
+    function attachListEventListeners() {
+      // Volume headers
+      $$('.volume-header').forEach(header => {
+        header.addEventListener('click', () => {
+          header.parentElement.classList.toggle('expanded');
+        });
+      });
+
+      // Article items
+      $$('.article-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          if (e.target.closest('.article-star')) return;
+          const article = state.articles.find(a => a.id === item.dataset.id);
+          if (article) showArticle(article);
+        });
+      });
+
+      // Star buttons
+      $$('.article-star').forEach(star => {
+        star.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(star.dataset.id);
+        });
+      });
+
+      // Topic cards
+      $$('.topic-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const topic = card.dataset.topic;
+          const articles = state.articles.filter(a => (a.tags || []).includes(topic));
+          showTopicArticles(topic, articles);
+        });
+      });
+    }
+
+    // ============================================
+    // Features
+    // ============================================
+    function toggleSidebar() {
+      elements.sidebar.classList.toggle('open');
+      elements.overlay.classList.toggle('visible');
+    }
+
+    function closeSidebar() {
+      elements.sidebar.classList.remove('open');
+      elements.overlay.classList.remove('visible');
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+      elements.darkModeSwitch.classList.toggle('active', state.darkMode);
+    }
+
+    function toggleBookmark(articleId) {
+      if (state.bookmarks.has(articleId)) {
+        state.bookmarks.delete(articleId);
+      } else {
+        state.bookmarks.add(articleId);
+      }
+      saveState();
+      updateStats();
+      renderArticleList();
+    }
+
+    function showBookmarks() {
+      const bookmarkedArticles = state.articles.filter(a => state.bookmarks.has(a.id));
+
+      if (bookmarkedArticles.length === 0) {
+        elements.articleList.innerHTML = `
+          <div class="bookmarks-empty">
+            <div class="bookmarks-empty-icon">☆</div>
+            <div>暂无收藏文章</div>
+            <div style="margin-top: 8px; font-size: 0.85rem;">点击文章旁的星标添加收藏</div>
+          </div>
+        `;
+      } else {
+        elements.articleList.innerHTML = `
+          <div style="padding: 16px;">
+            <div style="font-weight: 600; margin-bottom: 12px;">收藏的文章 (${bookmarkedArticles.length})</div>
+            ${bookmarkedArticles.map(a => renderArticleItem(a)).join('')}
+          </div>
+        `;
+      }
+
+      attachListEventListeners();
+
+      // Update tabs
+      $$('.nav-tab').forEach(t => t.classList.remove('active'));
+    }
+
+    function showTopicArticles(topic, articles) {
+      elements.articleList.innerHTML = `
+        <div style="padding: 16px;">
+          ${renderAIGuideForTopic(topic)}
+          <div style="font-weight: 600; margin-bottom: 12px;">${topic} (${articles.length}篇)</div>
+          ${articles.map(a => renderArticleItem(a)).join('')}
+        </div>
+      `;
+      attachListEventListeners();
+    }
+
+    function performSearch() {
+      const query = state.searchQuery.toLowerCase();
+      if (!query) {
+        renderArticleList();
+        return;
+      }
+
+      const results = state.articles.filter(a =>
+        a.title.toLowerCase().includes(query) ||
+        (a.content && a.content.toLowerCase().includes(query))
+      );
+
+      elements.articleList.innerHTML = `
+        <div style="padding: 16px;">
+          <div style="font-weight: 600; margin-bottom: 12px;">搜索结果 (${results.length}篇)</div>
+          ${results.length === 0 ? '<div style="color: var(--text-muted); padding: 20px; text-align: center;">未找到相关文章</div>' : ''}
+          ${results.map(a => renderArticleItem(a)).join('')}
+        </div>
+      `;
+      attachListEventListeners();
+    }
+
+    function updateReadingProgress() {
+      if (!state.currentArticle) return;
+
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = Math.min(100, Math.round((scrollTop / docHeight) * 100)) || 0;
+
+      elements.progressBar.style.width = progress + '%';
+
+      // Save progress
+      state.readingProgress[state.currentArticle.id] = scrollTop;
+
+      // Mark as read if scrolled > 95%
+      if (progress > 95 && !state.readArticles.has(state.currentArticle.id)) {
+        state.readArticles.add(state.currentArticle.id);
+        updateStats();
+        saveState();
+      }
+    }
+
+    function updateStats() {
+      const totalArticles = state.articles.length;
+      const totalWords = state.articles.reduce((sum, a) => sum + (a.word_count || 0), 0);
+      const coreArticles = state.articles.filter(a => a.is_core).length;
+
+      $('#totalArticles').textContent = totalArticles;
+      $('#totalWords').textContent = Math.round(totalWords / 10000);
+      $('#coreArticles').textContent = coreArticles;
+      $('#readCount').textContent = state.readArticles.size;
+      $('#bookmarkCount').textContent = state.bookmarks.size;
+      updateNotesCount();
+    }
+
+    function exportData() {
+      const data = {
+        bookmarks: Array.from(state.bookmarks),
+        readArticles: Array.from(state.readArticles),
+        readingProgress: state.readingProgress,
+        darkMode: state.darkMode,
+        eyeCareMode: state.eyeCareMode,
+        fontSize: state.fontSize,
+        highlights: state.highlights,
+        exportDate: new Date().toISOString(),
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `毛选阅读数据_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          state.bookmarks = new Set(data.bookmarks || []);
+          state.readArticles = new Set(data.readArticles || []);
+          state.readingProgress = data.readingProgress || {};
+          state.highlights = data.highlights || {};
+          if (data.darkMode !== undefined) {
+            state.darkMode = data.darkMode;
+            applyTheme();
+          }
+          if (data.eyeCareMode !== undefined) {
+            state.eyeCareMode = data.eyeCareMode;
+            applyEyeCareMode();
+          }
+          if (data.fontSize !== undefined) {
+            state.fontSize = data.fontSize;
+            applyFontSize();
+          }
+          saveState();
+          updateStats();
+          renderArticleList();
+          if (state.currentArticle) {
+            renderHighlights();
+          }
+          alert('数据导入成功！');
+        } catch (err) {
+          alert('导入失败：文件格式错误');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // ============================================
+    // Highlight System
+    // ============================================
+    let currentSelection = null;
+    let currentHighlightId = null;
+
+    function getTextOffset(node, offset, container) {
+      let totalOffset = 0;
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+      let currentNode;
+      while ((currentNode = walker.nextNode())) {
+        if (currentNode === node) {
+          return totalOffset + offset;
+        }
+        totalOffset += currentNode.textContent.length;
+      }
+      return totalOffset;
+    }
+
+    function getNodeAtOffset(container, offset) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null, false);
+      let currentNode;
+      let currentOffset = 0;
+      while ((currentNode = walker.nextNode())) {
+        const nodeLength = currentNode.textContent.length;
+        if (currentOffset + nodeLength >= offset) {
+          return { node: currentNode, offset: offset - currentOffset };
+        }
+        currentOffset += nodeLength;
+      }
+      return null;
+    }
+
+    function showHighlightToolbar(x, y) {
+      const toolbar = elements.highlightToolbar;
+      toolbar.style.left = `${x}px`;
+      toolbar.style.top = `${y}px`;
+      toolbar.classList.add('visible');
+    }
+
+    function hideHighlightToolbar() {
+      elements.highlightToolbar.classList.remove('visible');
+    }
+
+    function showContextMenu(x, y, highlightId) {
+      currentHighlightId = highlightId;
+      const menu = elements.highlightContextMenu;
+      menu.style.left = `${x}px`;
+      menu.style.top = `${y}px`;
+      menu.classList.add('visible');
+
+      // Show/hide edit note button based on whether highlight has note
+      const highlight = getHighlightById(highlightId);
+      if (elements.editNoteBtn) {
+        elements.editNoteBtn.textContent = highlight && highlight.note ? '编辑笔记' : '添加笔记';
+      }
+    }
+
+    function hideContextMenu() {
+      elements.highlightContextMenu.classList.remove('visible');
+      currentHighlightId = null;
+    }
+
+    function getHighlightById(id) {
+      if (!state.currentArticle) return null;
+      const highlights = state.highlights[state.currentArticle.id] || [];
+      return highlights.find(h => h.id === id);
+    }
+
+    function addHighlight(color, note = '') {
+      if (!currentSelection || !state.currentArticle) return;
+
+      const { start, end, text } = currentSelection;
+      const id = 'h_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+      if (!state.highlights[state.currentArticle.id]) {
+        state.highlights[state.currentArticle.id] = [];
+      }
+
+      state.highlights[state.currentArticle.id].push({
+        id,
+        start,
+        end,
+        color,
+        text,
+        note
+      });
+
+      saveState();
+      renderHighlights();
+      hideHighlightToolbar();
+      currentSelection = null;
+      window.getSelection().removeAllRanges();
+    }
+
+    function deleteHighlight(id) {
+      if (!state.currentArticle) return;
+      const highlights = state.highlights[state.currentArticle.id];
+      if (highlights) {
+        state.highlights[state.currentArticle.id] = highlights.filter(h => h.id !== id);
+        saveState();
+        renderHighlights();
+      }
+      hideContextMenu();
+    }
+
+    function updateHighlightNote(id, note) {
+      if (!state.currentArticle) return;
+      const highlights = state.highlights[state.currentArticle.id];
+      if (highlights) {
+        const highlight = highlights.find(h => h.id === id);
+        if (highlight) {
+          highlight.note = note;
+          saveState();
+          renderHighlights();
+        }
+      }
+    }
+
+    function renderHighlights() {
+      if (!state.currentArticle) return;
+
+      // Get original content
+      const article = state.currentArticle;
+      let content = article.content || '';
+      content = content.replace(/\n\n## /g, '</p><h2>').replace(/\n\n/g, '</p><p>');
+      content = '<p>' + content + '</p>';
+      content = content.replace(/<h2>([^<]+)/g, '</p><h2>$1</h2><p>');
+
+      // Get highlights for this article
+      const highlights = state.highlights[article.id] || [];
+
+      if (highlights.length === 0) {
+        elements.articleContent.innerHTML = content;
+        return;
+      }
+
+      // Extract plain text for offset calculation
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = content;
+      const plainText = tempDiv.textContent;
+
+      // Sort highlights by start position (descending to avoid offset issues)
+      const sortedHighlights = [...highlights].sort((a, b) => b.start - a.start);
+
+      // Apply highlights to plain text
+      let highlightedText = plainText;
+      for (const h of sortedHighlights) {
+        const before = highlightedText.slice(0, h.start);
+        const highlighted = highlightedText.slice(h.start, h.end);
+        const after = highlightedText.slice(h.end);
+        const hasNoteClass = h.note ? ' has-note' : '';
+        highlightedText = before +
+          `<span class="text-highlight ${h.color}${hasNoteClass}" data-highlight-id="${h.id}">${highlighted}</span>` +
+          after;
+      }
+
+      // Re-add paragraph structure
+      highlightedText = '<p>' + highlightedText.replace(/\n\n/g, '</p><p>') + '</p>';
+
+      elements.articleContent.innerHTML = highlightedText;
+      attachHighlightListeners();
+    }
+
+    function attachHighlightListeners() {
+      $$('.text-highlight').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = el.dataset.highlightId;
+          const rect = el.getBoundingClientRect();
+          showContextMenu(rect.left + rect.width / 2, rect.bottom + 5, id);
+        });
+      });
+    }
+
+    function handleTextSelection() {
+      const selection = window.getSelection();
+      if (!selection.rangeCount || selection.isCollapsed) {
+        hideHighlightToolbar();
+        return;
+      }
+
+      const range = selection.getRangeAt(0);
+      const container = elements.articleContent;
+
+      // Check if selection is within article content
+      if (!container.contains(range.commonAncestorContainer)) {
+        hideHighlightToolbar();
+        return;
+      }
+
+      const text = selection.toString().trim();
+      if (!text) {
+        hideHighlightToolbar();
+        return;
+      }
+
+      // Calculate offsets
+      const start = getTextOffset(range.startContainer, range.startOffset, container);
+      const end = getTextOffset(range.endContainer, range.endOffset, container);
+
+      currentSelection = { start, end, text, range };
+
+      // Position toolbar
+      const rect = range.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 - 80;
+      const y = rect.top - 45 + window.scrollY;
+
+      showHighlightToolbar(Math.max(10, x), y);
+    }
+
+    // ============================================
+    // Note Popup
+    // ============================================
+    let pendingNoteHighlight = null;
+
+    function showNotePopup(highlightId = null, selectedText = '') {
+      pendingNoteHighlight = highlightId;
+
+      if (highlightId) {
+        const highlight = getHighlightById(highlightId);
+        if (highlight) {
+          elements.noteQuote.textContent = highlight.text;
+          elements.noteTextarea.value = highlight.note || '';
+          elements.deleteNoteBtn.style.display = highlight.note ? 'block' : 'none';
+        }
+      } else if (currentSelection) {
+        elements.noteQuote.textContent = currentSelection.text;
+        elements.noteTextarea.value = '';
+        elements.deleteNoteBtn.style.display = 'none';
+      }
+
+      elements.notePopup.classList.add('visible');
+      elements.overlay.classList.add('visible');
+      elements.noteTextarea.focus();
+    }
+
+    function hideNotePopup() {
+      elements.notePopup.classList.remove('visible');
+      elements.overlay.classList.remove('visible');
+      pendingNoteHighlight = null;
+    }
+
+    function saveNote() {
+      const note = elements.noteTextarea.value.trim();
+
+      if (pendingNoteHighlight) {
+        // Editing existing highlight
+        updateHighlightNote(pendingNoteHighlight, note);
+      } else if (currentSelection) {
+        // Creating new highlight with note
+        addHighlight('yellow', note);
+      }
+
+      hideNotePopup();
+      hideContextMenu();
+    }
+
+    function deleteNote() {
+      if (pendingNoteHighlight) {
+        updateHighlightNote(pendingNoteHighlight, '');
+      }
+      hideNotePopup();
+      hideContextMenu();
+    }
+
+    // ============================================
+    // Eye Care Mode & Font Size
+    // ============================================
+    function applyEyeCareMode() {
+      document.documentElement.setAttribute('data-eye-care', state.eyeCareMode ? 'true' : 'false');
+      if (elements.eyeCareSwitch) {
+        elements.eyeCareSwitch.classList.toggle('active', state.eyeCareMode);
+      }
+    }
+
+    function toggleEyeCareMode() {
+      state.eyeCareMode = !state.eyeCareMode;
+      applyEyeCareMode();
+      saveState();
+    }
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--font-size-base', state.fontSize + 'px');
+      if (elements.fontSizeSlider) {
+        elements.fontSizeSlider.value = state.fontSize;
+      }
+      if (elements.fontSizeValue) {
+        elements.fontSizeValue.textContent = state.fontSize + 'px';
+      }
+    }
+
+    function setFontSize(size) {
+      state.fontSize = Math.min(22, Math.max(14, parseInt(size)));
+      applyFontSize();
+      saveState();
+    }
+
+    // ============================================
+    // Article Navigation
+    // ============================================
+    function getAdjacentArticles() {
+      if (!state.currentArticle) return { prev: null, next: null };
+
+      const currentIndex = state.articles.findIndex(a => a.id === state.currentArticle.id);
+      return {
+        prev: currentIndex > 0 ? state.articles[currentIndex - 1] : null,
+        next: currentIndex < state.articles.length - 1 ? state.articles[currentIndex + 1] : null
+      };
+    }
+
+    function navigateToPrevArticle() {
+      const { prev } = getAdjacentArticles();
+      if (prev) showArticle(prev);
+    }
+
+    function navigateToNextArticle() {
+      const { next } = getAdjacentArticles();
+      if (next) showArticle(next);
+    }
+
+    function renderArticleNav() {
+      const { prev, next } = getAdjacentArticles();
+
+      return `
+        <div class="article-nav">
+          <button class="article-nav-btn prev" ${!prev ? 'disabled' : ''} onclick="navigateToPrevArticle()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <div class="nav-btn-info">
+              <div class="nav-btn-label">上一篇</div>
+              <div class="nav-btn-title">${prev ? prev.title : ''}</div>
+            </div>
+          </button>
+          <button class="article-nav-btn next" ${!next ? 'disabled' : ''} onclick="navigateToNextArticle()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <div class="nav-btn-info">
+              <div class="nav-btn-label">下一篇</div>
+              <div class="nav-btn-title">${next ? next.title : ''}</div>
+            </div>
+          </button>
+        </div>
+      `;
+    }
+
+    // ============================================
+    // Notes Panel
+    // ============================================
+    function getTotalNotesCount() {
+      let count = 0;
+      for (const articleId in state.highlights) {
+        const highlights = state.highlights[articleId];
+        count += highlights.filter(h => h.note).length;
+      }
+      return count;
+    }
+
+    function updateNotesCount() {
+      if (elements.notesCount) {
+        elements.notesCount.textContent = getTotalNotesCount();
+      }
+    }
+
+    function showNotesPanel() {
+      const panel = $('#notesListPanel');
+      const mainSettings = $('#mainSettings');
+      if (panel && mainSettings) {
+        mainSettings.style.display = 'none';
+        panel.classList.add('visible');
+        renderNotesPanel();
+      }
+    }
+
+    function hideNotesPanel() {
+      const panel = $('#notesListPanel');
+      const mainSettings = $('#mainSettings');
+      if (panel && mainSettings) {
+        panel.classList.remove('visible');
+        mainSettings.style.display = 'block';
+      }
+    }
+
+    function renderNotesPanel() {
+      const panel = $('#notesPanelContent');
+      if (!panel) return;
+
+      let html = '';
+      for (const articleId in state.highlights) {
+        const highlights = state.highlights[articleId].filter(h => h.note);
+        if (highlights.length === 0) continue;
+
+        const article = state.articles.find(a => a.id === articleId);
+        if (!article) continue;
+
+        html += `
+          <div class="notes-article-group">
+            <div class="notes-article-title">${article.title}</div>
+            ${highlights.map(h => `
+              <div class="notes-item" data-article-id="${articleId}" data-highlight-id="${h.id}">
+                <div class="notes-item-quote">"${h.text.slice(0, 50)}${h.text.length > 50 ? '...' : ''}"</div>
+                <div class="notes-item-content">${h.note}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (!html) {
+        html = '<div style="text-align: center; color: var(--text-muted); padding: 40px 0;">暂无笔记</div>';
+      }
+
+      panel.innerHTML = html;
+
+      // Attach click listeners
+      $$('.notes-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const articleId = item.dataset.articleId;
+          const article = state.articles.find(a => a.id === articleId);
+          if (article) {
+            showArticle(article);
+            elements.settingsPanel.classList.remove('open');
+            hideNotesPanel();
+          }
+        });
+      });
+    }
+
+    function exportNotes() {
+      let markdown = '# 毛泽东选集 - 我的笔记\n\n';
+      markdown += `导出时间：${new Date().toLocaleString()}\n\n---\n\n`;
+
+      for (const articleId in state.highlights) {
+        const highlights = state.highlights[articleId].filter(h => h.note);
+        if (highlights.length === 0) continue;
+
+        const article = state.articles.find(a => a.id === articleId);
+        if (!article) continue;
+
+        markdown += `## ${article.title}\n\n`;
+        for (const h of highlights) {
+          markdown += `> ${h.text}\n\n`;
+          markdown += `${h.note}\n\n---\n\n`;
+        }
+      }
+
+      const blob = new Blob([markdown], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `毛选笔记_${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ============================================
+    // Wisdom Q&A System
+    // ============================================
+    function initWisdomQA() {
+      const btn = $('#wisdomQaBtn');
+      const panel = $('#wisdomQaPanel');
+      const closeBtn = $('#wisdomQaClose');
+      const input = $('#wisdomInput');
+      const clearBtn = $('#clearHistoryBtn');
+
+      if (!btn || !panel) return;
+
+      // Load history
+      loadWisdomHistory();
+      updateWisdomModeIndicator();
+
+      // Toggle panel
+      btn.addEventListener('click', () => {
+        panel.classList.toggle('visible');
+        if (panel.classList.contains('visible')) {
+          input.focus();
+          updateWisdomModeIndicator();
+        }
+      });
+
+      // Close panel
+      closeBtn.addEventListener('click', () => {
+        panel.classList.remove('visible');
+      });
+
+      // Suggestion clicks
+      $$('.wisdom-suggestion').forEach(s => {
+        s.addEventListener('click', () => {
+          const q = s.dataset.q;
+          input.value = q;
+          processWisdomQuestion(q);
+        });
+      });
+
+      // Input handling
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && input.value.trim()) {
+          processWisdomQuestion(input.value.trim());
+          input.value = '';
+        }
+      });
+
+      // Clear history
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.wisdomHistory = [];
+          saveWisdomHistory();
+          renderWisdomHistory();
+        });
+      }
+    }
+
+    function updateWisdomModeIndicator() {
+      const indicator = $('#wisdomModeIndicator');
+      if (!indicator) return;
+
+      const config = getAIConfig();
+      if (config && config.apiKey && config.baseUrl) {
+        const preset = API_PRESETS[config.provider] || { name: '自定义' };
+        indicator.textContent = preset.name;
+        indicator.classList.add('ai-mode');
+      } else {
+        indicator.textContent = '离线模式';
+        indicator.classList.remove('ai-mode');
+      }
+    }
+
+    function loadWisdomHistory() {
+      try {
+        const saved = localStorage.getItem('mzd-wisdom-history');
+        if (saved) {
+          state.wisdomHistory = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Failed to load wisdom history:', e);
+      }
+      renderWisdomHistory();
+    }
+
+    function saveWisdomHistory() {
+      try {
+        localStorage.setItem('mzd-wisdom-history', JSON.stringify(state.wisdomHistory.slice(-20)));
+      } catch (e) {
+        console.error('Failed to save wisdom history:', e);
+      }
+    }
+
+    async function processWisdomQuestion(question) {
+      // 检查是否有 AI 配置
+      if (hasValidAIConfig()) {
+        await processWithAI(question);
+      } else {
+        processWithKeywords(question);
+      }
+    }
+
+    // AI 模式处理
+    async function processWithAI(question) {
+      const container = $('#wisdomAnswer');
+      const suggestions = $('#wisdomSuggestions');
+
+      if (!container) return;
+
+      // 显示加载状态
+      suggestions.style.display = 'none';
+      container.style.display = 'block';
+      container.innerHTML = `
+        <div class="wisdom-loading">
+          <div class="wisdom-loading-spinner"></div>
+          <div>AI 正在思考中...</div>
+        </div>
+      `;
+
+      try {
+        // RAG 检索
+        const { context, articles: ragArticles } = retrieveRelevantContext(question, state.articles);
+
+        // 调用 AI API
+        const aiResponse = await callOpenAICompatible(question, context);
+
+        // 匹配推荐文章
+        let recommendedArticles = ragArticles;
+        if (aiResponse.recommendedArticles && aiResponse.recommendedArticles.length > 0) {
+          const aiRecommended = aiResponse.recommendedArticles
+            .map(title => state.articles.find(a => a.title.includes(title) || title.includes(a.title)))
+            .filter(Boolean);
+          if (aiRecommended.length > 0) {
+            recommendedArticles = aiRecommended;
+          }
+        }
+
+        const answer = {
+          question,
+          insight: aiResponse.insight || '感谢您的提问，让我从毛泽东思想中为您提供一些启示。',
+          quote: aiResponse.quote || '',
+          quoteSource: aiResponse.quoteSource || '',
+          articles: recommendedArticles,
+          timestamp: Date.now(),
+          isAI: true
+        };
+
+        // 保存历史
+        state.wisdomHistory.unshift(answer);
+        saveWisdomHistory();
+
+        // 渲染回答
+        renderWisdomAnswer(answer);
+        renderWisdomHistory();
+
+      } catch (error) {
+        console.error('AI 问答失败:', error);
+
+        // 降级到关键词模式
+        container.innerHTML = `
+          <div class="wisdom-answer">
+            <div style="padding: 16px; background: var(--highlight-red); border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem;">
+              ⚠️ AI 服务暂时不可用 (${error.message})，已切换到离线模式
+            </div>
+          </div>
+        `;
+
+        setTimeout(() => {
+          processWithKeywords(question);
+        }, 1500);
+      }
+    }
+
+    // 关键词模式处理
+    function processWithKeywords(question) {
+      // Find matching keywords
+      const lowerQ = question.toLowerCase();
+      let bestMatch = null;
+      let maxScore = 0;
+
+      for (const [keyword, data] of Object.entries(WISDOM_KNOWLEDGE.keywords)) {
+        if (lowerQ.includes(keyword)) {
+          const score = keyword.length;
+          if (score > maxScore) {
+            maxScore = score;
+            bestMatch = { keyword, ...data };
+          }
+        }
+      }
+
+      // Generate answer
+      let answer;
+      if (bestMatch) {
+        const recommendedArticles = bestMatch.articles
+          .map(id => state.articles.find(a => a.id === id))
+          .filter(Boolean);
+
+        answer = {
+          question,
+          insight: bestMatch.insight,
+          quote: bestMatch.quote,
+          articles: recommendedArticles,
+          timestamp: Date.now(),
+          isAI: false
+        };
+      } else {
+        // Fallback: recommend core articles
+        const coreArticles = state.articles.filter(a => a.is_core).slice(0, 3);
+        answer = {
+          question,
+          insight: "这是一个值得深思的问题。建议从以下核心篇目中寻找答案，这些文章蕴含着丰富的思想智慧。",
+          quote: "凡事应该用脑筋好好想一想。",
+          articles: coreArticles,
+          timestamp: Date.now(),
+          isAI: false
+        };
+      }
+
+      // Save to history
+      state.wisdomHistory.unshift(answer);
+      saveWisdomHistory();
+
+      // Render answer
+      renderWisdomAnswer(answer);
+      renderWisdomHistory();
+    }
+
+    function renderWisdomAnswer(answer) {
+      const container = $('#wisdomAnswer');
+      const suggestions = $('#wisdomSuggestions');
+
+      if (!container) return;
+
+      suggestions.style.display = 'none';
+      container.style.display = 'block';
+
+      const aiBadge = answer.isAI ? '<span class="wisdom-ai-badge">AI 生成</span>' : '';
+
+      container.innerHTML = `
+        <div class="wisdom-answer">
+          <div class="wisdom-question-display">❓ ${answer.question}${aiBadge}</div>
+          <div class="wisdom-insight">
+            <div class="wisdom-insight-label">💡 智慧启示</div>
+            <div class="wisdom-insight-text">${answer.insight}</div>
+          </div>
+          ${answer.quote ? `
+          <div class="wisdom-insight" style="border-left-color: var(--accent-red);">
+            <div class="wisdom-insight-label" style="color: var(--accent-red);">📜 相关金句${answer.quoteSource ? ` — ${answer.quoteSource}` : ''}</div>
+            <div class="wisdom-insight-text">"${answer.quote}"</div>
+          </div>
+          ` : ''}
+          <div class="wisdom-recommendations">
+            <div class="wisdom-rec-title">📚 推荐阅读</div>
+            ${answer.articles.map(a => `
+              <div class="wisdom-rec-item" data-article-id="${a.id}">
+                <div class="wisdom-rec-icon">${a.is_core ? '★' : '📖'}</div>
+                <div class="wisdom-rec-info">
+                  <div class="wisdom-rec-article-title">${a.title}</div>
+                  <div class="wisdom-rec-quote">${a.date || ''} · 第${['一', '二', '三', '四'][a.volume - 1]}卷</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <button class="btn btn-secondary" onclick="showWisdomSuggestions()" style="width: 100%; margin-top: 16px;">继续提问</button>
+        </div>
+      `;
+
+      // Attach click listeners to recommendations
+      container.querySelectorAll('.wisdom-rec-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const articleId = item.dataset.articleId;
+          const article = state.articles.find(a => a.id === articleId);
+          if (article) {
+            showArticle(article);
+            $('#wisdomQaPanel').classList.remove('visible');
+          }
+        });
+      });
+    }
+
+    function showWisdomSuggestions() {
+      const container = $('#wisdomAnswer');
+      const suggestions = $('#wisdomSuggestions');
+
+      if (container) container.style.display = 'none';
+      if (suggestions) suggestions.style.display = 'block';
+    }
+
+    function renderWisdomHistory() {
+      const container = $('#wisdomHistory');
+      const list = $('#wisdomHistoryList');
+
+      if (!container || !list) return;
+
+      if (state.wisdomHistory.length === 0) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'block';
+      list.innerHTML = state.wisdomHistory.slice(0, 5).map(h => `
+        <div class="wisdom-history-item" data-question="${h.question}">${h.question}${h.isAI ? '<span class="wisdom-ai-badge" style="margin-left: 6px;">AI</span>' : ''}</div>
+      `).join('');
+
+      list.querySelectorAll('.wisdom-history-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const q = item.dataset.question;
+          const answer = state.wisdomHistory.find(h => h.question === q);
+          if (answer) {
+            renderWisdomAnswer(answer);
+          }
+        });
+      });
+    }
+
+    // ============================================
+    // AI Configuration
+    // ============================================
+    function initAIConfig() {
+      const providerSelect = $('#aiProviderSelect');
+      const baseUrlInput = $('#aiBaseUrlInput');
+      const keyInput = $('#aiKeyInput');
+      const modelSelect = $('#aiModelSelect');
+      const testBtn = $('#testAiBtn');
+      const clearBtn = $('#clearAiBtn');
+      const statusEl = $('#aiConfigStatus');
+
+      if (!providerSelect) return;
+
+      // 加载已保存的配置
+      const savedConfig = getAIConfig();
+      if (savedConfig) {
+        providerSelect.value = savedConfig.provider || 'siliconflow';
+        baseUrlInput.value = savedConfig.baseUrl || '';
+        keyInput.value = savedConfig.apiKey || '';
+        updateModelOptions(savedConfig.provider);
+        if (savedConfig.model) {
+          modelSelect.value = savedConfig.model;
+        }
+      } else {
+        // 默认配置
+        updateProviderConfig('siliconflow');
+      }
+
+      // 服务商切换
+      providerSelect.addEventListener('change', () => {
+        updateProviderConfig(providerSelect.value);
+      });
+
+      // 测试连接
+      testBtn.addEventListener('click', async () => {
+        const config = {
+          provider: providerSelect.value,
+          baseUrl: baseUrlInput.value.trim(),
+          apiKey: keyInput.value.trim(),
+          model: modelSelect.value || API_PRESETS[providerSelect.value]?.defaultModel || ''
+        };
+
+        if (!config.apiKey) {
+          showConfigStatus('error', '请输入 API Key');
+          return;
+        }
+
+        if (!config.baseUrl) {
+          showConfigStatus('error', '请输入 API 地址');
+          return;
+        }
+
+        showConfigStatus('loading', '正在测试连接...');
+
+        try {
+          await testAPIConnection(config);
+          showConfigStatus('success', '✓ 连接成功，配置已保存');
+          saveAIConfig(config);
+          updateWisdomModeIndicator();
+        } catch (error) {
+          showConfigStatus('error', `✗ ${error.message}`);
+        }
+      });
+
+      // 清除配置
+      clearBtn.addEventListener('click', () => {
+        clearAIConfig();
+        providerSelect.value = 'siliconflow';
+        updateProviderConfig('siliconflow');
+        keyInput.value = '';
+        showConfigStatus('success', '配置已清除');
+        updateWisdomModeIndicator();
+        setTimeout(() => hideConfigStatus(), 2000);
+      });
+
+      function updateProviderConfig(provider) {
+        const preset = API_PRESETS[provider];
+        if (preset) {
+          baseUrlInput.value = preset.baseUrl;
+          baseUrlInput.placeholder = preset.baseUrl || '输入 API 地址';
+          updateModelOptions(provider);
+        }
+      }
+
+      function updateModelOptions(provider) {
+        const preset = API_PRESETS[provider];
+        modelSelect.innerHTML = '<option value="">自动选择</option>';
+        if (preset && preset.models.length > 0) {
+          preset.models.forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.textContent = model;
+            if (model === preset.defaultModel) {
+              option.textContent += ' (推荐)';
+            }
+            modelSelect.appendChild(option);
+          });
+        }
+      }
+
+      function showConfigStatus(type, message) {
+        statusEl.className = 'ai-config-status ' + type;
+        statusEl.textContent = message;
+        statusEl.style.display = 'block';
+      }
+
+      function hideConfigStatus() {
+        statusEl.style.display = 'none';
+      }
+    }
+
+    // ============================================
+    // AI Guide for Views
+    // ============================================
+    function renderAIGuideForVolume(volume) {
+      const guide = AI_GUIDES.volumes[volume];
+      if (!guide) return '';
+
+      return `
+        <div class="ai-guide-header">
+          <div class="ai-guide-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            ${guide.title} (${guide.period})
+          </div>
+          <div class="ai-guide-content">${guide.content}</div>
+        </div>
+      `;
+    }
+
+    function renderAIGuideForTopic(topic) {
+      const guide = AI_GUIDES.topics[topic];
+      if (!guide) return '';
+
+      return `
+        <div class="ai-guide-header">
+          <div class="ai-guide-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            ${topic}
+          </div>
+          <div class="ai-guide-content">${guide.content}</div>
+          ${guide.wisdom ? `<div style="margin-top: 12px; padding: 10px 14px; background: var(--highlight-yellow); border-radius: 8px; font-size: 0.85rem;"><strong>💡 启示：</strong>${guide.wisdom}</div>` : ''}
+        </div>
+      `;
+    }
+
+    // ============================================
+    // Utilities
+    // ============================================
+    function formatWordCount(count) {
+      if (!count) return '0';
+      if (count >= 10000) return (count / 10000).toFixed(1) + '万';
+      return count.toLocaleString();
+    }
+
+    // ============================================
+    // Start
+    // ============================================
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

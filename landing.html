@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="favicon-192.png">
+  <title>毛泽东选集 - 革命经典文献</title>
+  <style>
+    /* ========================================
+       革命复古风 Landing Page
+       红色基调 | 版画质感 | 宣传画美学
+    ======================================== */
+
+    /* CSS Variables */
+    :root {
+      /* 主色调 - 革命红 */
+      --red-primary: #C41E3A;
+      --red-deep: #8B0000;
+      --red-light: #E84A5F;
+      --red-glow: rgba(196, 30, 58, 0.3);
+
+      /* 辅助色 - 金黄 */
+      --gold-primary: #DAA520;
+      --gold-light: #FFD700;
+      --gold-dark: #B8860B;
+
+      /* 背景色 - 复古纸张 */
+      --paper-cream: #FDF5E6;
+      --paper-aged: #F5DEB3;
+      --paper-dark: #E8D5B7;
+
+      /* 文字色 */
+      --text-dark: #2C1810;
+      --text-light: #FFFAF0;
+      --text-muted: #666;
+
+      /* 字体 */
+      --font-title: "ZCOOL XiaoWei", "STKaiti", "KaiTi", "STSong", serif;
+      --font-body: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+      --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+
+      /* 动画 */
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s ease;
+      --transition-slow: 0.5s ease;
+    }
+
+    /* Reset */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--paper-cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 版画纹理背景 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(180deg,
+        var(--red-deep) 0%,
+        var(--red-primary) 50%,
+        var(--paper-cream) 100%
+      );
+      overflow: hidden;
+    }
+
+    /* 红星光芒 */
+    .star-rays {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      animation: rotate-slow 60s linear infinite;
+    }
+
+    .star-rays::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      background:
+        conic-gradient(
+          from 0deg,
+          transparent 0deg,
+          rgba(255, 215, 0, 0.3) 5deg,
+          transparent 10deg,
+          transparent 36deg,
+          rgba(255, 215, 0, 0.3) 41deg,
+          transparent 46deg,
+          transparent 72deg,
+          rgba(255, 215, 0, 0.3) 77deg,
+          transparent 82deg,
+          transparent 108deg,
+          rgba(255, 215, 0, 0.3) 113deg,
+          transparent 118deg,
+          transparent 144deg,
+          rgba(255, 215, 0, 0.3) 149deg,
+          transparent 154deg,
+          transparent 180deg,
+          rgba(255, 215, 0, 0.3) 185deg,
+          transparent 190deg,
+          transparent 216deg,
+          rgba(255, 215, 0, 0.3) 221deg,
+          transparent 226deg,
+          transparent 252deg,
+          rgba(255, 215, 0, 0.3) 257deg,
+          transparent 262deg,
+          transparent 288deg,
+          rgba(255, 215, 0, 0.3) 293deg,
+          transparent 298deg,
+          transparent 324deg,
+          rgba(255, 215, 0, 0.3) 329deg,
+          transparent 334deg
+        );
+    }
+
+    @keyframes rotate-slow {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    /* 五角星 */
+    .star {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      z-index: 2;
+    }
+
+    .star svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 30px var(--gold-light));
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 30px var(--gold-light)); }
+      50% { filter: drop-shadow(0 0 50px var(--gold-light)); }
+    }
+
+    /* 标题区域 */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 20px;
+      margin-top: 180px;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow:
+        3px 3px 0 var(--red-deep),
+        6px 6px 10px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+      animation: fade-in-up 1s ease-out;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--text-light);
+      opacity: 0.9;
+      margin-bottom: 16px;
+      animation: fade-in-up 1s ease-out 0.2s both;
+    }
+
+    .hero-quote {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--gold-light);
+      font-style: italic;
+      margin: 40px 0;
+      padding: 20px 40px;
+      border-left: 4px solid var(--gold-primary);
+      border-right: 4px solid var(--gold-primary);
+      animation: fade-in-up 1s ease-out 0.4s both;
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 向下滚动引导 */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-light);
+      opacity: 0.8;
+      animation: bounce 2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-family: var(--font-sans);
+    }
+
+    .scroll-arrow {
+      width: 30px;
+      height: 30px;
+      border-right: 3px solid var(--text-light);
+      border-bottom: 3px solid var(--text-light);
+      transform: rotate(45deg);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ========================================
+       RIBBON - 丝带连接元素
+    ======================================== */
+    .ribbon-connector {
+      position: relative;
+      height: 150px;
+      background: var(--paper-cream);
+      overflow: hidden;
+    }
+
+    .ribbon-connector::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      background: linear-gradient(180deg,
+        var(--red-primary) 0%,
+        var(--red-deep) 100%
+      );
+      transform: translateX(-50%);
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .ribbon-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: var(--gold-primary);
+      border-radius: 50%;
+      border: 4px solid var(--red-primary);
+      box-shadow: 0 0 15px var(--red-glow);
+    }
+
+    /* ========================================
+       TIMELINE SECTION - 历史长河
+    ======================================== */
+    .timeline-section {
+      padding: 80px 20px;
+      background: var(--paper-cream);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--red-primary);
+      position: relative;
+      display: inline-block;
+      padding: 0 40px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '═══';
+      color: var(--gold-primary);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .section-title::before {
+      right: 100%;
+    }
+
+    .section-title::after {
+      left: 100%;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    /* 时间线 */
+    .timeline {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* 中央轴线 */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg,
+        var(--red-primary) 0%,
+        var(--red-deep) 50%,
+        var(--red-primary) 100%
+      );
+      transform: translateX(-50%);
+    }
+
+    /* 卷分组 */
+    .volume-group {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    .volume-group.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .volume-header {
+      text-align: center;
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .volume-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--red-primary);
+      color: var(--text-light);
+      padding: 12px 32px;
+      border-radius: 30px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow:
+        0 4px 15px var(--red-glow),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .volume-period {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* 文章卡片容器 */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 30px 0;
+      align-items: start;
+    }
+
+    /* 文章卡片 */
+    .article-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--paper-dark);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--red-primary);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform var(--transition-normal);
+    }
+
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.1);
+      border-color: var(--red-light);
+    }
+
+    .article-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .article-card.left {
+      grid-column: 1;
+      text-align: right;
+    }
+
+    .article-card.right {
+      grid-column: 3;
+    }
+
+    /* 时间线节点 */
+    .timeline-node {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .node-dot {
+      width: 16px;
+      height: 16px;
+      background: var(--gold-primary);
+      border: 4px solid var(--red-primary);
+      border-radius: 50%;
+      z-index: 2;
+      transition: all var(--transition-fast);
+    }
+
+    .article-card:hover + .timeline-node .node-dot,
+    .timeline-node:has(+ .article-card:hover) .node-dot {
+      transform: scale(1.5);
+      box-shadow: 0 0 20px var(--gold-light);
+    }
+
+    .article-date {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--red-primary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .article-title {
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .article-excerpt {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .article-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .article-card.left .article-tags {
+      justify-content: flex-end;
+    }
+
+    .tag {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--paper-aged);
+      color: var(--text-muted);
+      border-radius: 12px;
+      border: 1px solid var(--paper-dark);
+    }
+
+    /* ========================================
+       TOPICS SECTION - 主题导航
+    ======================================== */
+    .topics-section {
+      padding: 100px 20px;
+      background: linear-gradient(180deg,
+        var(--paper-cream) 0%,
+        var(--paper-aged) 100%
+      );
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .topic-card {
+      background: white;
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red-primary), var(--gold-primary));
+      transform: scaleX(0);
+      transition: transform var(--transition-normal);
+    }
+
+    .topic-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--red-light);
+      box-shadow: 0 20px 50px rgba(196, 30, 58, 0.2);
+    }
+
+    .topic-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .topic-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--red-primary), var(--red-deep));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-light);
+      font-size: 2rem;
+      box-shadow: 0 8px 25px var(--red-glow);
+      transition: all var(--transition-normal);
+    }
+
+    .topic-card:hover .topic-icon {
+      transform: scale(1.1) rotate(-5deg);
+      box-shadow: 0 12px 35px var(--red-glow);
+    }
+
+    .topic-name {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .topic-count {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       STATS SECTION - 数据统计
+    ======================================== */
+    .stats-section {
+      padding: 80px 20px;
+      background: var(--red-primary);
+      color: var(--text-light);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+
+    .stat-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stat-number {
+      font-family: var(--font-sans);
+      font-size: clamp(3rem, 8vw, 4.5rem);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ========================================
+       CTA SECTION - 行动召唤
+    ======================================== */
+    .cta-section {
+      padding: 120px 20px;
+      background:
+        linear-gradient(180deg, var(--paper-aged) 0%, var(--paper-cream) 100%);
+      text-align: center;
+    }
+
+    .cta-content {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--red-primary);
+      margin-bottom: 20px;
+    }
+
+    .cta-text {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 48px;
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-light);
+      background: linear-gradient(135deg, var(--red-primary), var(--red-deep));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow:
+        0 8px 30px var(--red-glow),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 12px 40px var(--red-glow),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button svg {
+      transition: transform var(--transition-fast);
+    }
+
+    .cta-button:hover svg {
+      transform: translateX(5px);
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .footer {
+      padding: 40px 20px;
+      background: var(--red-deep);
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer-quote {
+      font-family: var(--font-title);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    /* ========================================
+       ACCESSIBILITY - Reduced Motion
+    ======================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .animate-on-scroll,
+      .volume-group,
+      .stat-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 768px) {
+      .star-rays {
+        width: 280px;
+        height: 280px;
+      }
+
+      .star {
+        width: 80px;
+        height: 80px;
+      }
+
+      .hero-content {
+        margin-top: 140px;
+      }
+
+      .hero-quote {
+        padding: 16px 20px;
+        margin: 30px 0;
+      }
+
+      .section-title::before,
+      .section-title::after {
+        display: none;
+      }
+
+      /* 时间线移动端适配 - 简化为单列带左边框 */
+      .timeline::before {
+        left: 20px;
+      }
+
+      .articles-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-left: 50px;
+        position: relative;
+      }
+
+      .article-card.left,
+      .article-card.right {
+        text-align: left;
+      }
+
+      .article-card.left .article-tags {
+        justify-content: flex-start;
+      }
+
+      /* 移动端隐藏时间线节点，用左边框替代 */
+      .timeline-node {
+        display: none;
+      }
+
+      .articles-grid::before {
+        content: '';
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--red-primary);
+        transform: translateX(-50%);
+      }
+
+      .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .topic-card {
+        padding: 24px 16px;
+      }
+
+      .topic-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-button {
+        padding: 16px 36px;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ========================================
+       ANIMATIONS ON SCROLL
+    ======================================== */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease-out;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .animate-left {
+      transform: translateX(-50px);
+    }
+
+    .animate-right {
+      transform: translateX(50px);
+    }
+
+    .animate-left.visible,
+    .animate-right.visible {
+      transform: translateX(0);
+    }
+
+    /* Stagger animation delays */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+    .stagger-6 { transition-delay: 0.6s; }
+    .stagger-7 { transition-delay: 0.7s; }
+    .stagger-8 { transition-delay: 0.8s; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <!-- 红星光芒 -->
+    <div class="star-rays"></div>
+
+    <!-- 五角星 -->
+    <div class="star" aria-hidden="true">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon
+          points="50,5 61,40 98,40 68,62 79,97 50,75 21,97 32,62 2,40 39,40"
+          fill="#FFD700"
+          stroke="#DAA520"
+          stroke-width="1"
+        />
+      </svg>
+    </div>
+
+    <!-- 主标题内容 -->
+    <div class="hero-content">
+      <h1 class="hero-title">毛泽东选集</h1>
+      <p class="hero-subtitle">一九二五年至一九四九年 · 革命经典文献</p>
+      <blockquote class="hero-quote">
+        "为人民服务"
+      </blockquote>
+    </div>
+
+    <!-- 向下滚动指示 -->
+    <div class="scroll-indicator" onclick="scrollToTimeline()" role="button" tabindex="0" aria-label="向下滚动到时间线" onkeydown="if(event.key==='Enter')scrollToTimeline()">
+      <span>探索历史</span>
+      <div class="scroll-arrow" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 丝带连接 -->
+  <div class="ribbon-connector">
+    <div class="ribbon-dot"></div>
+  </div>
+
+  <!-- ========== TIMELINE SECTION ========== -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-header">
+      <h2 class="section-title">历史长河</h2>
+      <p class="section-subtitle">从中国革命到新中国成立，跨越二十四年的思想结晶</p>
+    </div>
+
+    <div class="timeline" id="timeline-content">
+      <!-- Timeline content will be injected by JavaScript -->
+    </div>
+  </section>
+
+  <!-- 丝带连接 -->
+  <div class="ribbon-connector">
+    <div class="ribbon-dot"></div>
+  </div>
+
+  <!-- ========== TOPICS SECTION ========== -->
+  <section class="topics-section" id="topics">
+    <div class="section-header">
+      <h2 class="section-title">主题导航</h2>
+      <p class="section-subtitle">按主题分类探索文章</p>
+    </div>
+
+    <div class="topics-grid" id="topics-grid">
+      <!-- Topics will be injected by JavaScript -->
+    </div>
+  </section>
+
+  <!-- ========== STATS SECTION ========== -->
+  <section class="stats-section" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item animate-on-scroll">
+        <div class="stat-number" data-target="4">0</div>
+        <div class="stat-label">卷</div>
+      </div>
+      <div class="stat-item animate-on-scroll">
+        <div class="stat-number" data-target="231">0</div>
+        <div class="stat-label">篇文章</div>
+      </div>
+      <div class="stat-item animate-on-scroll">
+        <div class="stat-number" data-target="24">0</div>
+        <div class="stat-label">年历史跨度</div>
+      </div>
+      <div class="stat-item animate-on-scroll">
+        <div class="stat-number" data-target="19">0</div>
+        <div class="stat-label">篇核心文章</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2 class="cta-title animate-on-scroll">开始阅读之旅</h2>
+      <p class="cta-text animate-on-scroll">
+        进入阅读器，沉浸式体验毛泽东选集全四卷
+      </p>
+      <a href="index.html" class="cta-button animate-on-scroll">
+        开始阅读
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p class="footer-quote">"星星之火，可以燎原"</p>
+    <p class="footer-text">毛泽东选集 · 在线阅读平台</p>
+  </footer>
+
+  <script>
+    // ========================================
+    // Core Articles Data (extracted from articles.json)
+    // ========================================
+    const coreArticles = [
+      { id: "v1-001", volume: 1, title: "中国社会各阶级的分析", date: "1925年12月", dateIso: "1925-12", tags: ["政治理论", "党的建设"], excerpt: "谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。" },
+      { id: "v1-002", volume: 1, title: "湖南农民运动考察报告", date: "1927年3月", dateIso: "1927-03", tags: ["农民问题", "政治理论"], excerpt: "很短的时间内，将有几万万农民从中国中部、南部和北部各省起来，其势如暴风骤雨。" },
+      { id: "v1-015", volume: 1, title: "中国的红色政权为什么能够存在？", date: "1928年10月", dateIso: "1928-10", tags: ["军事战略", "政治理论"], excerpt: "一国之内，在四围白色政权的包围中，有一小块或若干小块红色政权的区域长期地存在。" },
+      { id: "v1-018", volume: 1, title: "星星之火，可以燎原", date: "1930年1月", dateIso: "1930-01", tags: ["军事战略", "政治理论"], excerpt: "中国革命高潮快要到来......它是站在海岸遥望海中已经看得见桅杆尖头了的一只航船。" },
+      { id: "v1-020", volume: 1, title: "反对本本主义", date: "1930年5月", dateIso: "1930-05", tags: ["哲学思想", "党的建设"], excerpt: "没有调查，没有发言权。" },
+      { id: "v1-047", volume: 1, title: "实践论", date: "1937年7月", dateIso: "1937-07", tags: ["哲学思想"], excerpt: "实践是检验真理的唯一标准。认识从实践始，经过实践得到了理论的认识，还须再回到实践去。" },
+      { id: "v1-048", volume: 1, title: "矛盾论", date: "1937年8月", dateIso: "1937-08", tags: ["哲学思想"], excerpt: "事物的矛盾法则，即对立统一的法则，是唯物辩证法的最根本的法则。" },
+      { id: "v2-050", volume: 2, title: "论持久战", date: "1938年5月", dateIso: "1938-05", tags: ["军事战略"], excerpt: "抗日战争是持久战，最后胜利是中国的——这就是我们的结论。" },
+      { id: "v2-070", volume: 2, title: "中国革命和中国共产党", date: "1939年12月", dateIso: "1939-12", tags: ["政治理论", "党的建设"], excerpt: "认清中国社会的性质，就是说，认清中国的国情，乃是认清一切革命问题的基本的根据。" },
+      { id: "v2-071", volume: 2, title: "纪念白求恩", date: "1939年12月", dateIso: "1939-12", tags: ["党的建设"], excerpt: "毫不利己专门利人的精神，表现在他对工作的极端的负责任，对同志对人民的极端的热忱。" },
+      { id: "v2-080", volume: 2, title: "新民主主义论", date: "1940年1月", dateIso: "1940-01", tags: ["政治理论"], excerpt: "新民主主义的政治、新民主主义的经济和新民主主义的文化相结合，这就是新民主主义共和国。" },
+      { id: "v3-001", volume: 3, title: "改造我们的学习", date: "1941年5月", dateIso: "1941-05", tags: ["党的建设", "哲学思想"], excerpt: "墙上芦苇，头重脚轻根底浅；山间竹笋，嘴尖皮厚腹中空。" },
+      { id: "v3-005", volume: 3, title: "整顿党的作风", date: "1942年2月", dateIso: "1942-02", tags: ["党的建设"], excerpt: "反对主观主义以整顿学风，反对宗派主义以整顿党风，反对党八股以整顿文风。" },
+      { id: "v3-006", volume: 3, title: "反对党八股", date: "1942年2月", dateIso: "1942-02", tags: ["党的建设", "文艺理论"], excerpt: "党八股的第一条罪状是：空话连篇，言之无物。" },
+      { id: "v3-010", volume: 3, title: "在延安文艺座谈会上的讲话", date: "1942年5月", dateIso: "1942-05", tags: ["文艺理论"], excerpt: "文艺为什么人的问题，是一个根本的问题，原则的问题。" },
+      { id: "v3-020", volume: 3, title: "为人民服务", date: "1944年9月", dateIso: "1944-09", tags: ["党的建设"], excerpt: "我们这个队伍完全是为着解放人民的，是彻底地为人民的利益工作的。" },
+      { id: "v3-025", volume: 3, title: "论联合政府", date: "1945年4月", dateIso: "1945-04", tags: ["政治理论"], excerpt: "没有一个由共产党领导的新式的人民军队，便没有人民的一切。" },
+      { id: "v3-028", volume: 3, title: "愚公移山", date: "1945年6月", dateIso: "1945-06", tags: ["哲学思想", "党的建设"], excerpt: "下定决心，不怕牺牲，排除万难，去争取胜利。" },
+      { id: "v4-070", volume: 4, title: "论人民民主专政", date: "1949年6月", dateIso: "1949-06", tags: ["政治理论"], excerpt: "总结我们的经验，集中到一点，就是工人阶级（经过共产党）领导的以工农联盟为基础的人民民主专政。" }
+    ];
+
+    // Volume info
+    const volumes = [
+      { num: 1, period: "1925-1937", name: "第一卷", desc: "第一次国内革命战争 · 第二次国内革命战争" },
+      { num: 2, period: "1937-1941", name: "第二卷", desc: "抗日战争时期（上）" },
+      { num: 3, period: "1941-1945", name: "第三卷", desc: "抗日战争时期（下）" },
+      { num: 4, period: "1945-1949", name: "第四卷", desc: "第三次国内革命战争" }
+    ];
+
+    // Topics with icons
+    const topics = [
+      { name: "政治理论", icon: "📜", count: 45 },
+      { name: "军事战略", icon: "⚔️", count: 38 },
+      { name: "党的建设", icon: "🏛️", count: 52 },
+      { name: "农民问题", icon: "🌾", count: 28 },
+      { name: "经济建设", icon: "🏭", count: 22 },
+      { name: "哲学思想", icon: "📖", count: 18 },
+      { name: "文艺理论", icon: "🎭", count: 12 },
+      { name: "国际问题", icon: "🌍", count: 16 }
+    ];
+
+    // ========================================
+    // Render Functions
+    // ========================================
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-content');
+
+      volumes.forEach((vol, vIndex) => {
+        const volArticles = coreArticles.filter(a => a.volume === vol.num);
+        if (volArticles.length === 0) return;
+
+        const volumeGroup = document.createElement('div');
+        volumeGroup.className = 'volume-group';
+        volumeGroup.innerHTML = `
+          <div class="volume-header">
+            <div class="volume-badge">
+              <span>★</span>
+              <span>${vol.name}</span>
+              <span style="opacity: 0.7; font-size: 0.9em;">${vol.period}</span>
+            </div>
+            <p class="volume-period">${vol.desc}</p>
+          </div>
+          <div class="articles-grid">
+            ${volArticles.map((article, index) => {
+              const row = index + 1;
+              const isLeft = index % 2 === 0;
+              return `
+                ${isLeft ? '' : `<div style="grid-row:${row}"></div>`}
+                <div class="article-card ${isLeft ? 'left animate-on-scroll animate-left' : 'right animate-on-scroll animate-right'}"
+                     data-article-id="${article.id}"
+                     role="button"
+                     tabindex="0"
+                     aria-label="${article.title}，${article.date}"
+                     style="grid-row:${row}">
+                  <div class="article-date">${article.date}</div>
+                  <h3 class="article-title">${article.title}</h3>
+                  <p class="article-excerpt">${article.excerpt}</p>
+                  <div class="article-tags">
+                    ${article.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="timeline-node" style="grid-row:${row}" aria-hidden="true">
+                  <div class="node-dot"></div>
+                </div>
+                ${isLeft ? `<div style="grid-row:${row}"></div>` : ''}
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        container.appendChild(volumeGroup);
+      });
+
+      // Event delegation for article cards
+      container.addEventListener('click', handleArticleClick);
+      container.addEventListener('keydown', handleArticleKeydown);
+    }
+
+    function handleArticleClick(e) {
+      const card = e.target.closest('.article-card');
+      if (card && card.dataset.articleId) {
+        goToArticle(card.dataset.articleId);
+      }
+    }
+
+    function handleArticleKeydown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.article-card');
+        if (card && card.dataset.articleId) {
+          e.preventDefault();
+          goToArticle(card.dataset.articleId);
+        }
+      }
+    }
+
+    function renderTopics() {
+      const container = document.getElementById('topics-grid');
+
+      topics.forEach((topic, index) => {
+        const card = document.createElement('div');
+        card.className = `topic-card animate-on-scroll stagger-${index + 1}`;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${topic.name}，${topic.count}篇文章`);
+        card.dataset.topicName = topic.name;
+        card.innerHTML = `
+          <div class="topic-icon" aria-hidden="true">${topic.icon}</div>
+          <h3 class="topic-name">${topic.name}</h3>
+          <p class="topic-count">${topic.count} 篇文章</p>
+        `;
+        container.appendChild(card);
+      });
+
+      // Event delegation for topic cards
+      container.addEventListener('click', handleTopicClick);
+      container.addEventListener('keydown', handleTopicKeydown);
+    }
+
+    function handleTopicClick(e) {
+      const card = e.target.closest('.topic-card');
+      if (card && card.dataset.topicName) {
+        goToTopic(card.dataset.topicName);
+      }
+    }
+
+    function handleTopicKeydown(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.topic-card');
+        if (card && card.dataset.topicName) {
+          e.preventDefault();
+          goToTopic(card.dataset.topicName);
+        }
+      }
+    }
+
+    // ========================================
+    // Navigation Functions
+    // ========================================
+
+    function scrollToTimeline() {
+      document.getElementById('timeline').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goToArticle(id) {
+      window.location.href = `index.html?article=${id}`;
+    }
+
+    function goToTopic(topic) {
+      window.location.href = `index.html?topic=${encodeURIComponent(topic)}`;
+    }
+
+    // ========================================
+    // Scroll Animations
+    // ========================================
+
+    function handleScrollAnimations() {
+      const elements = document.querySelectorAll('.animate-on-scroll, .volume-group, .stat-item');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+
+            // Number counting animation for stats
+            if (entry.target.classList.contains('stat-item')) {
+              const numberEl = entry.target.querySelector('.stat-number');
+              if (numberEl && !numberEl.dataset.animated) {
+                animateNumber(numberEl);
+              }
+            }
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      elements.forEach(el => observer.observe(el));
+
+      // Pause hero animations when off-screen for performance
+      setupHeroAnimationControl();
+    }
+
+    function animateNumber(element) {
+      // Guard against re-trigger
+      if (element.dataset.animated) return;
+      element.dataset.animated = 'true';
+
+      const target = parseInt(element.dataset.target);
+      const duration = 2000;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out curve for smooth deceleration
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        element.textContent = Math.floor(easedProgress * target);
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          element.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    function setupHeroAnimationControl() {
+      const hero = document.querySelector('.hero');
+      const starRays = document.querySelector('.star-rays');
+      const star = document.querySelector('.star svg');
+
+      if (!hero) return;
+
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        const state = entry.isIntersecting ? 'running' : 'paused';
+        if (starRays) starRays.style.animationPlayState = state;
+        if (star) star.style.animationPlayState = state;
+      });
+
+      heroObserver.observe(hero);
+    }
+
+    // ========================================
+    // Initialize
+    // ========================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderTopics();
+      handleScrollAnimations();
+    });
+  </script>
+</body>
+</html>

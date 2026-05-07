@@ -1,0 +1,13 @@
+# Claude local config
+.claude/
+
+# Source epub (large, exclude)
+*.epub
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
